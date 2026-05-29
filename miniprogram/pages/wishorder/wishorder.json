@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "心愿点单",
+  "usingComponents": {
+    "hk-corner": "/components/hk-corner/hk-corner",
+    "hk-section-title": "/components/hk-section-title/hk-section-title",
+    "hk-card": "/components/hk-card/hk-card",
+    "hk-deco": "/components/hk-deco/hk-deco",
+    "empty-state": "/components/empty-state/empty-state",
+    "status-tag": "/components/status-tag/status-tag"
+  }
+}

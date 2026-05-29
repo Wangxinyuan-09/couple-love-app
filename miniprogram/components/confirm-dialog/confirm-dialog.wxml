@@ -1,0 +1,11 @@
+<!-- components/confirm-dialog/confirm-dialog.wxml -->
+<view class="dialog-mask" wx:if="{{visible}}" catchtap="onCancel">
+  <view class="dialog-box" catchtap="">
+    <text class="dialog-title">{{title}}</text>
+    <text class="dialog-content">{{content}}</text>
+    <view class="dialog-buttons">
+      <view class="dialog-btn cancel-btn" catchtap="onCancel">取消</view>
+      <view class="dialog-btn confirm-btn" catchtap="onConfirm">{{confirmText || '确认'}}</view>
+    </view>
+  </view>
+</view>

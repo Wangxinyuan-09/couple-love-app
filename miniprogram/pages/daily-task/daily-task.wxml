@@ -1,0 +1,86 @@
+<!-- pages/daily-task/daily-task.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner position="all"></hk-corner>
+
+  <!-- 今日情话 -->
+  <hk-card hasBow="{{true}}">
+    <text class="quote-icon">💌</text>
+    <text class="quote-text">{{todayQuote}}</text>
+    <view class="quote-btn btn-primary btn-small" bindtap="sendToChat">发给TA</view>
+  </hk-card>
+
+  <!-- 今日任务 -->
+  <hk-card hasBow="{{true}}">
+    <hk-section-title title="今日任务" icon="🐱"></hk-section-title>
+    <text class="task-date">{{todayDate}}</text>
+    <text class="task-content">{{todayTask}}</text>
+    <view class="task-status-row">
+      <view class="task-person {{myDone ? 'done' : 'undone'}}" bindtap="markMyDone">
+        <text>{{myDone ? '✅' : '○'}} 我</text>
+      </view>
+      <text class="task-heart">💕</text>
+      <view class="task-person {{partnerDone ? 'done' : 'undone'}}">
+        <text>{{partnerDone ? '✅' : '○'}} TA</text>
+      </view>
+    </view>
+    <text class="task-complete" wx:if="{{myDone && partnerDone}}">🎉 任务完成！今天又是甜甜的一天</text>
+  </hk-card>
+
+  <!-- 情侣挑战 -->
+  <hk-card hasBow="{{true}}">
+    <hk-section-title title="情侣挑战" icon="🔥"></hk-section-title>
+
+    <!-- 挑战选择 -->
+    <view wx:if="{{!activeChallenge}}">
+      <text class="challenge-hint">选择一个7天挑战，和TA一起完成！</text>
+      <view class="challenge-pack-item" wx:for="{{challengePacks}}" wx:key="id" bindtap="startChallenge" data-id="{{item.id}}">
+        <text class="challenge-icon">{{item.icon}}</text>
+        <view class="challenge-info">
+          <text class="challenge-name">{{item.name}}</text>
+          <text class="challenge-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 活跃挑战进度 -->
+    <view wx:if="{{activeChallenge}}">
+      <view class="challenge-header">
+        <text class="challenge-active-name">{{activeChallenge.icon}} {{activeChallenge.name}}</text>
+        <text class="challenge-day-count">第{{challengeCurrentDay}}天/7天</text>
+      </view>
+      <view class="challenge-progress-bar">
+        <view class="challenge-progress-fill" style="width: {{challengeProgress}}%"></view>
+      </view>
+
+      <!-- 每日任务列表 -->
+      <view class="challenge-day-item" wx:for="{{activeChallenge.days}}" wx:key="index">
+        <text class="day-num">Day{{index + 1}}</text>
+        <text class="day-task {{index < challengeCurrentDay - 1 ? 'done-text' : ''}}">{{item}}</text>
+        <view wx:if="{{index === challengeCurrentDay - 1 && !challengeDayDone}}">
+          <view class="btn-primary btn-small day-check-btn" bindtap="completeChallengeDay">完成今天</view>
+        </view>
+        <text wx:elif="{{index < challengeCurrentDay}}" class="day-done-badge">✅</text>
+        <text wx:elif="{{index === challengeCurrentDay - 1 && challengeDayDone}}" class="day-done-badge">✅</text>
+      </view>
+
+      <!-- 完成庆祝 -->
+      <view wx:if="{{challengeCompleted}}" class="challenge-celebration">
+        <text class="celebration-text">🎉 挑战完成！你们太棒了！</text>
+        <hk-deco size="medium" type="face"></hk-deco>
+      </view>
+
+      <view class="btn-small abandon-btn" bindtap="abandonChallenge">放弃挑战</view>
+    </view>
+  </hk-card>
+
+  <!-- 历史任务 -->
+  <hk-card hasBow="{{false}}">
+    <hk-section-title title="历史任务" icon="📋"></hk-section-title>
+    <view class="history-item" wx:for="{{historyTasks}}" wx:key="_id">
+      <text class="history-date">{{item.date}}</text>
+      <text class="history-task">{{item.taskContent}}</text>
+      <text class="history-result">{{item.user1Done && item.user2Done ? '✅' : '○'}}</text>
+    </view>
+    <empty-state wx:if="{{historyTasks.length === 0}}" text="还没有历史任务记录" theme="kitty"></empty-state>
+  </hk-card>
+</view>

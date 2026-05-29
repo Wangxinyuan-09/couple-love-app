@@ -1,0 +1,60 @@
+<!-- pages/dailycheck/dailycheck.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 打卡统计 -->
+  <view class="stats-card card">
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{consecutiveDays}}</text>
+        <text class="stat-label">连续打卡天数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{myTotal}}</text>
+        <text class="stat-label">我的总打卡</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{partnerTotal}}</text>
+        <text class="stat-label">TA的总打卡</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日打卡状态 -->
+  <view class="check-card card">
+    <view class="check-status-display">
+      <view class="check-person {{myChecked ? 'checked' : ''}}">
+        <image class="check-avatar" src="{{userInfo.avatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
+        <text class="check-name">{{userInfo.nickName || '我'}}</text>
+        <text class="check-badge">{{myChecked ? '✅ 已打卡' : '未打卡'}}</text>
+      </view>
+      <text class="check-heart">❤️</text>
+      <view class="check-person {{partnerChecked ? 'checked' : ''}}">
+        <image class="check-avatar" src="{{partnerInfo.avatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
+        <text class="check-name">{{partnerInfo.nickName || 'TA'}}</text>
+        <text class="check-badge">{{partnerChecked ? '✅ 已打卡' : '未打卡'}}</text>
+      </view>
+    </view>
+
+    <!-- 打卡按钮 -->
+    <view class="check-btn-area" wx:if="{{!myChecked}}">
+      <view class="btn-primary check-btn" bindtap="doCheckIn">今日打卡</view>
+    </view>
+    <view class="checked-tip" wx:if="{{myChecked}}">
+      <text>今日已打卡，{{tipText}}</text>
+    </view>
+  </view>
+
+  <!-- 打卡历史 -->
+  <view class="history-card card">
+    <text class="history-title">最近打卡记录</text>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{recentChecks}}" wx:key="_id">
+        <text class="history-date">{{item.checkDate}}</text>
+        <text class="history-who">{{item.openid === myOpenid ? '我' : 'TA'}}</text>
+      </view>
+    </view>
+    <empty-state wx:if="{{recentChecks.length === 0}}" text="还没有打卡记录"></empty-state>
+  </view>
+</view>

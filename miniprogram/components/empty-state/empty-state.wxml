@@ -1,0 +1,15 @@
+<!-- components/empty-state/empty-state.wxml -->
+<view class="empty-container">
+  <!-- Hello Kitty 模式：CSS绘制猫脸 -->
+  <view class="hk-face-deco" wx:if="{{theme === 'kitty'}}">
+    <view class="hk-face-circle"></view>
+    <view class="hk-face-ear hk-face-ear-left"></view>
+    <view class="hk-face-ear hk-face-ear-right"></view>
+    <view class="hk-face-nose"></view>
+    <view class="hk-face-eye hk-face-eye-left"></view>
+    <view class="hk-face-eye hk-face-eye-right"></view>
+  </view>
+  <!-- 默认模式：图片 -->
+  <image class="empty-icon" wx:else src="/images/icons/empty.png" mode="aspectFit"></image>
+  <text class="empty-text">{{text || '暂无数据'}}</text>
+</view>

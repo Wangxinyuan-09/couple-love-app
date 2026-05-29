@@ -1,0 +1,38 @@
+/* pages/album/album.wxss */
+.upload-bar {
+  padding: 24rpx;
+}
+
+.upload-btn {
+  text-align: center;
+  padding: 16rpx 0;
+}
+
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 16rpx 24rpx;
+  gap: 12rpx;
+}
+
+.image-item {
+  width: calc(33.33% - 8rpx);
+  aspect-ratio: 1;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.image-thumb {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-progress {
+  text-align: center;
+  padding: 24rpx;
+}
+
+.progress-text {
+  font-size: 28rpx;
+  color: #999999;
+}

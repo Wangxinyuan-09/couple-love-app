@@ -1,0 +1,40 @@
+<!-- pages/diary/diary.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 撰写日记 -->
+  <view class="write-card card">
+    <textarea class="diary-input" placeholder="今天心情如何？写点什么..." maxlength="500" bindinput="onInput" value="{{inputText}}"></textarea>
+    <view class="write-footer">
+      <text class="char-count">{{inputText.length}}/500</text>
+      <view class="btn-primary publish-btn" bindtap="addDiary">发布日记</view>
+    </view>
+  </view>
+
+  <!-- 日记列表 -->
+  <empty-state wx:if="{{diaries.length === 0}}" text="还没有日记，记录今天的心情吧～"></empty-state>
+
+  <view class="diary-item card" wx:for="{{diaries}}" wx:key="_id">
+    <view class="diary-header">
+      <image class="diary-avatar" src="{{item.writtenBy === myOpenid ? userInfo.avatarUrl : partnerInfo.avatarUrl}}" mode="aspectFill"></image>
+      <view class="diary-meta">
+        <text class="diary-who">{{item.writtenBy === myOpenid ? '我' : 'TA'}}</text>
+        <text class="diary-time">{{formatTime(item.createTime)}}</text>
+      </view>
+      <text class="delete-btn" wx:if="{{item.writtenBy === myOpenid}}" bindtap="deleteDiary" data-id="{{item._id}}">删除</text>
+    </view>
+    <text class="diary-content">{{item.content}}</text>
+
+    <!-- 留言区域 -->
+    <view class="comment-section" wx:if="{{item.comments && item.comments.length > 0}}">
+      <view class="comment-item" wx:for="{{item.comments}}" wx:for-item="comment" wx:key="createTime">
+        <text class="comment-who">{{comment.writtenBy === myOpenid ? '我' : 'TA'}}：</text>
+        <text class="comment-text">{{comment.content}}</text>
+      </view>
+    </view>
+
+    <!-- 留言输入 -->
+    <view class="comment-input-area">
+      <input class="comment-input" placeholder="留言互动..." data-id="{{item._id}}" bindinput="onCommentInput" bindconfirm="addComment" />
+    </view>
+  </view>
+</view>

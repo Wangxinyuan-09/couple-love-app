@@ -1,0 +1,236 @@
+/* pages/daily-task/daily-task.wxss */
+.quote-card, .task-card, .history-card {
+  text-align: center;
+}
+
+.quote-icon {
+  font-size: 48rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.quote-text {
+  font-size: 30rpx;
+  color: #4A3040;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 20rpx;
+  font-style: italic;
+}
+
+.quote-btn {
+  display: inline-block;
+}
+
+.task-date {
+  font-size: 24rpx;
+  color: #B0888A;
+  display: block;
+}
+
+.task-content {
+  font-size: 32rpx;
+  color: #4A3040;
+  font-weight: bold;
+  display: block;
+  margin: 16rpx 0 24rpx;
+  line-height: 1.5;
+}
+
+.task-status-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32rpx;
+}
+
+.task-person {
+  padding: 16rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+.task-person.undone {
+  background: #FFF0F5;
+  color: #B0888A;
+}
+
+.task-person.done {
+  background: #D6F5D6;
+  color: #52C41A;
+}
+
+.task-heart {
+  font-size: 28rpx;
+}
+
+.task-complete {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  color: #FF69B4;
+  font-weight: bold;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #FFE8ED;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-date {
+  font-size: 24rpx;
+  color: #B0888A;
+  width: 140rpx;
+}
+
+.history-task {
+  flex: 1;
+  font-size: 26rpx;
+  color: #4A3040;
+}
+
+.history-result {
+  font-size: 24rpx;
+  color: #52C41A;
+}
+
+/* 情侣挑战 */
+.challenge-hint {
+  font-size: 26rpx;
+  color: #B0888A;
+  display: block;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.challenge-pack-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #FFF5F7;
+  border-radius: 16rpx;
+  margin-bottom: 12rpx;
+  transition: transform 0.2s;
+}
+
+.challenge-pack-item:active {
+  transform: scale(0.98);
+}
+
+.challenge-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.challenge-info {
+  flex: 1;
+}
+
+.challenge-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #4A3040;
+  display: block;
+}
+
+.challenge-desc {
+  font-size: 24rpx;
+  color: #B0888A;
+}
+
+.challenge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.challenge-active-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #FF1493;
+}
+
+.challenge-day-count {
+  font-size: 24rpx;
+  color: #B0888A;
+}
+
+.challenge-progress-bar {
+  height: 12rpx;
+  background: #FFE8ED;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.challenge-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF69B4, #FF1493);
+  border-radius: 12rpx;
+  transition: width 0.3s;
+}
+
+.challenge-day-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #FFE8ED;
+  gap: 12rpx;
+}
+
+.challenge-day-item:last-child {
+  border-bottom: none;
+}
+
+.day-num {
+  font-size: 24rpx;
+  color: #FF1493;
+  font-weight: bold;
+  width: 80rpx;
+}
+
+.day-task {
+  flex: 1;
+  font-size: 26rpx;
+  color: #4A3040;
+}
+
+.day-task.done-text {
+  color: #B0888A;
+  text-decoration: line-through;
+}
+
+.day-check-btn {
+  font-size: 22rpx;
+  padding: 8rpx 20rpx;
+}
+
+.day-done-badge {
+  font-size: 24rpx;
+}
+
+.challenge-celebration {
+  text-align: center;
+  padding: 24rpx 0;
+}
+
+.celebration-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF1493;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.abandon-btn {
+  text-align: center;
+  padding: 12rpx;
+  color: #B0888A;
+  margin-top: 16rpx;
+}

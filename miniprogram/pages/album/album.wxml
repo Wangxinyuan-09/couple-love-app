@@ -1,0 +1,24 @@
+<!-- pages/album/album.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 上传按钮 -->
+  <view class="upload-bar">
+    <view class="btn-primary upload-btn" bindtap="chooseImage">上传图片</view>
+  </view>
+
+  <!-- 图片网格 -->
+  <empty-state wx:if="{{images.length === 0}}" text="相册还是空的，上传你们的照片吧～"></empty-state>
+
+  <view class="image-grid">
+    <view class="image-item" wx:for="{{images}}" wx:key="_id" bindlongpress="onLongPress" data-id="{{item._id}}" data-fileid="{{item.fileID}}" data-index="{{index}}">
+      <image class="image-thumb" src="{{item.fileID}}" mode="aspectFill" bindtap="previewImage" data-src="{{item.fileID}}" data-index="{{index}}"></image>
+    </view>
+  </view>
+
+  <!-- 上传进度 -->
+  <view class="upload-progress" wx:if="{{uploading}}">
+    <text class="progress-text">正在上传 {{uploadProgress}}/{{uploadTotal}}</text>
+  </view>
+</view>
+
+<confirm-dialog visible="{{showDeleteConfirm}}" title="确认删除" content="删除后不可恢复，确认删除该图片？" bind:confirm="confirmDeleteImage" bind:cancel="cancelDelete"></confirm-dialog>

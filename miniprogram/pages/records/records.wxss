@@ -1,0 +1,78 @@
+/* pages/records/records.wxss */
+.preview-section {
+  padding: 24rpx 24rpx 0;
+}
+
+.preview-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.preview-label {
+  font-size: 26rpx;
+  color: #999999;
+  width: 140rpx;
+}
+
+.preview-content {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-arrow {
+  font-size: 28rpx;
+  color: #CCCCCC;
+}
+
+.entry-card {
+  margin: 24rpx;
+}
+
+.entry-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.entry-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.entry-item:last-child {
+  border-bottom: none;
+}
+
+.entry-icon-wrap {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.entry-icon {
+  font-size: 28rpx;
+}
+
+.entry-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.entry-arrow {
+  font-size: 28rpx;
+  color: #CCCCCC;
+}

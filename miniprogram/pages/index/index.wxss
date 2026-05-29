@@ -1,0 +1,78 @@
+/* pages/index/index.wxss */
+
+.func-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 16rpx 0;
+}
+
+.func-item {
+  width: 33.33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.func-icon-wrap {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8rpx;
+}
+
+.func-icon {
+  font-size: 40rpx;
+}
+
+.func-text {
+  font-size: 24rpx;
+  color: #4A3040;
+}
+
+.today-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32rpx;
+}
+
+.check-status {
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.check-status.checked {
+  background: #D6F5D6;
+  color: #52C41A;
+}
+
+.check-status.unchecked {
+  background: #E0E0E0;
+  color: #666666;
+}
+
+.check-heart {
+  font-size: 32rpx;
+}
+
+.reminder-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reminder-name {
+  font-size: 28rpx;
+  color: #4A3040;
+}
+
+.reminder-days {
+  font-size: 28rpx;
+  color: #FF6B6B;
+  font-weight: bold;
+}

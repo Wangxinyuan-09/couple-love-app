@@ -1,0 +1,49 @@
+<!-- pages/accounting/accounting.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 月度汇总 -->
+  <view class="summary-card card">
+    <view class="summary-header">
+      <text class="summary-month" bindtap="changeMonth">{{currentMonth}}</text>
+    </view>
+    <text class="summary-total">当月总开销 ¥{{summary.totalAmount || '0.00'}}</text>
+    <view class="summary-categories">
+      <view class="cat-item" wx:for="{{categoryList}}" wx:key="key">
+        <text class="cat-icon">{{item.icon}}</text>
+        <text class="cat-name">{{item.name}}</text>
+        <text class="cat-amount">¥{{item.amount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新增记账 -->
+  <view class="add-card card">
+    <view class="amount-row">
+      <text class="currency">¥</text>
+      <input class="amount-input" type="digit" placeholder="0.00" bindinput="onAmountInput" value="{{amount}}" />
+    </view>
+    <view class="category-row">
+      <view class="cat-opt {{selectedCategory === item.key ? 'active' : ''}}" wx:for="{{categories}}" wx:key="key" bindtap="selectCategory" data-key="{{item.key}}">
+        {{item.icon}} {{item.name}}
+      </view>
+    </view>
+    <input class="remark-input input-field" placeholder="备注（选填）" bindinput="onRemarkInput" value="{{remark}}" />
+    <picker mode="date" value="{{consumeDate}}" bindchange="onDateChange">
+      <view class="input-field date-pick">{{consumeDate || '选择日期'}} ▼</view>
+    </picker>
+    <view class="btn-primary add-record-btn" bindtap="addRecord">记一笔</view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-item card" wx:for="{{records}}" wx:key="_id">
+    <view class="record-left">
+      <text class="record-cat">{{categoryIcon(item.category)}} {{categoryName(item.category)}}</text>
+      <text class="record-remark" wx:if="{{item.remark}}">{{item.remark}}</text>
+      <text class="record-date">{{formatDate(item.consumeDate)}}</text>
+    </view>
+    <view class="record-right">
+      <text class="record-amount">-¥{{item.amount}}</text>
+      <text class="record-delete" bindtap="deleteRecord" data-id="{{item._id}}">删除</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,398 @@
+/* pages/games/games.wxss */
+
+.game-subtitle {
+  font-size: 26rpx;
+  color: #B0888A;
+  display: block;
+  text-align: center;
+  margin-top: 8rpx;
+}
+
+/* 游戏网格 */
+.game-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin: 16rpx 24rpx;
+}
+
+.game-item {
+  width: calc(50% - 8rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx 16rpx;
+  transition: transform 0.2s;
+}
+
+.game-item:active {
+  transform: scale(0.96);
+}
+
+.game-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.game-emoji {
+  font-size: 40rpx;
+}
+
+.game-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #4A3040;
+  margin-bottom: 4rpx;
+}
+
+.game-desc {
+  font-size: 22rpx;
+  color: #B0888A;
+}
+
+/* 对战记录 */
+.game-history-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #FFE8ED;
+}
+
+.game-history-item:last-child {
+  border-bottom: none;
+}
+
+.history-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.history-name {
+  font-size: 26rpx;
+  color: #4A3040;
+  flex: 1;
+}
+
+.history-result {
+  font-size: 24rpx;
+  color: #FF1493;
+  font-weight: bold;
+}
+
+.history-time {
+  font-size: 22rpx;
+  color: #CCCCCC;
+}
+
+/* 通用游戏按钮 */
+.game-btn {
+  text-align: center;
+  margin-top: 16rpx;
+}
+
+.back-btn {
+  text-align: center;
+  padding: 16rpx;
+  color: #B0888A;
+  margin: 16rpx 0;
+}
+
+/* ===== 石头剪刀布 ===== */
+.rps-hint {
+  font-size: 28rpx;
+  color: #4A3040;
+  display: block;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.rps-choices {
+  display: flex;
+  justify-content: space-around;
+  gap: 16rpx;
+}
+
+.rps-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx;
+  background: #FFF5F7;
+  border-radius: 20rpx;
+  border: 3rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.rps-choice.selected {
+  border-color: #FF1493;
+  background: #FFE8ED;
+}
+
+.rps-choice-emoji {
+  font-size: 56rpx;
+}
+
+.rps-choice-label {
+  font-size: 24rpx;
+  color: #4A3040;
+  margin-top: 8rpx;
+}
+
+.rps-result-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32rpx;
+  margin: 24rpx 0;
+}
+
+.rps-result-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rps-result-label {
+  font-size: 24rpx;
+  color: #B0888A;
+}
+
+.rps-result-emoji {
+  font-size: 64rpx;
+}
+
+.rps-vs {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF1493;
+}
+
+.rps-result-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF1493;
+  display: block;
+  text-align: center;
+  margin: 16rpx 0;
+}
+
+/* ===== 猜数字 ===== */
+.guess-role-hint {
+  font-size: 28rpx;
+  color: #4A3040;
+  display: block;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.guess-roles {
+  display: flex;
+  gap: 16rpx;
+  justify-content: center;
+}
+
+.guess-btn-guesser {
+  background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+}
+
+.guess-hint {
+  font-size: 26rpx;
+  color: #4A3040;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.guess-input {
+  background: #FFF5F7;
+  border: 1rpx solid #FFD6E0;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.guess-secret-display {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #FF1493;
+  display: block;
+  text-align: center;
+  margin-top: 24rpx;
+}
+
+.guess-guesses {
+  margin-top: 16rpx;
+}
+
+.guess-record {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+  gap: 12rpx;
+}
+
+.guess-record-num {
+  font-size: 22rpx;
+  color: #B0888A;
+}
+
+.guess-record-val {
+  font-size: 26rpx;
+  color: #4A3040;
+  font-weight: bold;
+}
+
+.guess-record-hint {
+  font-size: 24rpx;
+}
+
+.hint-up {
+  color: #FF1493;
+}
+
+.hint-down {
+  color: #1890FF;
+}
+
+.hint-correct {
+  color: #52C41A;
+}
+
+.guess-result-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF1493;
+  display: block;
+  text-align: center;
+}
+
+.guess-attempts {
+  font-size: 24rpx;
+  color: #B0888A;
+  display: block;
+  text-align: center;
+  margin: 8rpx 0 16rpx;
+}
+
+/* ===== 真心话大冒险 ===== */
+.truth-type-btns {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.dare-btn {
+  background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+}
+
+.truth-prompt-card {
+  background: #FFF5F7;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  text-align: center;
+}
+
+.truth-prompt-type {
+  font-size: 24rpx;
+  color: #B0888A;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.truth-prompt-text {
+  font-size: 32rpx;
+  color: #4A3040;
+  font-weight: bold;
+  display: block;
+  line-height: 1.6;
+  margin-bottom: 24rpx;
+}
+
+.game-btn-small {
+  text-align: center;
+}
+
+/* ===== 默契猜词 ===== */
+.word-categories {
+  display: flex;
+  justify-content: space-around;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.word-cat {
+  padding: 16rpx 24rpx;
+  background: #FFF5F7;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  color: #4A3040;
+  border: 2rpx solid transparent;
+}
+
+.word-cat.active {
+  border-color: #FF1493;
+  background: #FFE8ED;
+}
+
+.word-pool-hint {
+  font-size: 26rpx;
+  color: #4A3040;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.word-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.word-pool-item {
+  padding: 12rpx 20rpx;
+  background: #FFF5F7;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #4A3040;
+  border: 2rpx solid transparent;
+}
+
+.word-pool-item.selected {
+  border-color: #FF1493;
+  background: #FFE8ED;
+}
+
+.word-guess-result {
+  font-size: 28rpx;
+  display: block;
+  text-align: center;
+  margin-top: 16rpx;
+}
+
+.word-guess-result.correct {
+  color: #52C41A;
+}
+
+.word-guess-result.wrong {
+  color: #FF6B6B;
+}
+
+/* 等待状态 */
+.waiting-text {
+  font-size: 28rpx;
+  color: #B0888A;
+  display: block;
+  text-align: center;
+}
+
+.waiting-choice {
+  font-size: 40rpx;
+  color: #FF1493;
+  display: block;
+  text-align: center;
+  margin-top: 24rpx;
+}

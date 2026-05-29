@@ -1,0 +1,36 @@
+/* components/nav-bar/nav-bar.wxss */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: #FFD6E0;
+}
+
+.nav-bar-content {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+}
+
+.nav-left {
+  width: 60rpx;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: #FFFFFF;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+.nav-right {
+  width: 60rpx;
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "数据管理",
+  "usingComponents": {
+    "confirm-dialog": "/components/confirm-dialog/confirm-dialog"
+  }
+}

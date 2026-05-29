@@ -1,0 +1,56 @@
+<!-- pages/records/records.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 最近动态预览 -->
+  <view class="preview-section">
+    <view class="preview-item card" wx:if="{{lastCheckin}}" bindtap="goDiary">
+      <text class="preview-label">最近打卡</text>
+      <text class="preview-content">{{lastCheckin}}</text>
+      <text class="preview-arrow">›</text>
+    </view>
+
+    <view class="preview-item card" wx:if="{{lastDiary}}" bindtap="goDiary">
+      <text class="preview-label">最近日记</text>
+      <text class="preview-content">{{lastDiary}}</text>
+      <text class="preview-arrow">›</text>
+    </view>
+
+    <view class="preview-item card" wx:if="{{lastAccount}}" bindtap="goAccounting">
+      <text class="preview-label">最近消费</text>
+      <text class="preview-content">{{lastAccount}}</text>
+      <text class="preview-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="entry-card card">
+    <text class="entry-title">记录详情</text>
+
+    <view class="entry-item" bindtap="goDiary">
+      <view class="entry-icon-wrap" style="background: #FFE8ED;">
+        <text class="entry-icon">📖</text>
+      </view>
+      <text class="entry-name">日记历史</text>
+      <text class="entry-arrow">›</text>
+    </view>
+
+    <view class="entry-item" bindtap="goDailycheck">
+      <view class="entry-icon-wrap" style="background: #E8F5E9;">
+        <text class="entry-icon">✅</text>
+      </view>
+      <text class="entry-name">打卡统计</text>
+      <text class="entry-arrow">›</text>
+    </view>
+
+    <view class="entry-item" bindtap="goAccounting">
+      <view class="entry-icon-wrap" style="background: #FFF0E0;">
+        <text class="entry-icon">💰</text>
+      </view>
+      <text class="entry-name">记账明细</text>
+      <text class="entry-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 无数据提示 -->
+  <empty-state wx:if="{{!lastCheckin && !lastDiary && !lastAccount}}" text="还没有记录，快去打卡或写日记吧～"></empty-state>
+</view>

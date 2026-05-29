@@ -1,0 +1,20 @@
+<view class="hk-corner hk-corner-{{position}}">
+  <!-- 左上角 -->
+  <view class="corner-item corner-tl" wx:if="{{position === 'top-left' || position === 'all'}}">
+    <view class="corner-ear corner-ear-tl"></view>
+    <view class="corner-bow corner-bow-tl"></view>
+  </view>
+  <!-- 右上角 -->
+  <view class="corner-item corner-tr" wx:if="{{position === 'top-right' || position === 'all'}}">
+    <view class="corner-ear corner-ear-tr"></view>
+    <view class="corner-bow corner-bow-tr"></view>
+  </view>
+  <!-- 左下角 -->
+  <view class="corner-item corner-bl" wx:if="{{position === 'bottom-left' || position === 'all'}}">
+    <view class="corner-paw corner-paw-bl"></view>
+  </view>
+  <!-- 右下角 -->
+  <view class="corner-item corner-br" wx:if="{{position === 'bottom-right' || position === 'all'}}">
+    <view class="corner-paw corner-paw-br"></view>
+  </view>
+</view>

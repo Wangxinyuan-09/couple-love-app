@@ -1,0 +1,36 @@
+<view class="hk-deco hk-deco-{{size}} hk-deco-{{type}}">
+  <!-- Hello Kitty 脸部 -->
+  <view class="hk-face" wx:if="{{type === 'face'}}">
+    <view class="hk-ear hk-ear-left"></view>
+    <view class="hk-ear hk-ear-right"></view>
+    <view class="hk-nose"></view>
+    <view class="hk-eye hk-eye-left"></view>
+    <view class="hk-eye hk-eye-right"></view>
+    <view class="hk-whisker-group hk-whisker-left">
+      <view class="hk-whisker-line"></view>
+      <view class="hk-whisker-line hk-whisker-mid"></view>
+      <view class="hk-whisker-line hk-whisker-low"></view>
+    </view>
+    <view class="hk-whisker-group hk-whisker-right">
+      <view class="hk-whisker-line"></view>
+      <view class="hk-whisker-line hk-whisker-mid"></view>
+      <view class="hk-whisker-line hk-whisker-low"></view>
+    </view>
+    <view class="hk-bow hk-bow-left"></view>
+  </view>
+
+  <!-- 蝴蝶结 -->
+  <view class="hk-bow-standalone" wx:if="{{type === 'bow'}}">
+    <view class="hk-bow-loop hk-bow-loop-left"></view>
+    <view class="hk-bow-loop hk-bow-loop-right"></view>
+    <view class="hk-bow-center"></view>
+  </view>
+
+  <!-- 猫爪 -->
+  <view class="hk-paw-standalone" wx:if="{{type === 'paw'}}">
+    <view class="hk-paw-pad"></view>
+    <view class="hk-paw-toe hk-paw-toe-1"></view>
+    <view class="hk-paw-toe hk-paw-toe-2"></view>
+    <view class="hk-paw-toe hk-paw-toe-3"></view>
+  </view>
+</view>

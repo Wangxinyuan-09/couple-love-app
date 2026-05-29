@@ -1,0 +1,35 @@
+<!-- pages/wishlist/wishlist.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 新增输入 -->
+  <view class="add-bar card">
+    <input class="add-input" placeholder="写下你们的愿望..." bindinput="onInput" value="{{inputText}}" confirm-type="done" bindconfirm="addItem" />
+    <view class="btn-primary add-btn" bindtap="addItem">添加</view>
+  </view>
+
+  <!-- 列表 -->
+  <empty-state wx:if="{{list.length === 0}}" text="愿望清单还是空的，快添加吧～"></empty-state>
+
+  <!-- 未完成 -->
+  <view class="section-title" wx:if="{{pendingList.length > 0}}">待完成</view>
+  <view class="wish-item card" wx:for="{{pendingList}}" wx:key="_id">
+    <view class="wish-check" bindtap="completeItem" data-id="{{item._id}}" data-completed="true"></view>
+    <text class="wish-content">{{item.content}}</text>
+    <view class="wish-actions">
+      <text class="action-text" bindtap="editItem" data-id="{{item._id}}" data-index="{{index}}">编辑</text>
+      <text class="action-text danger" bindtap="deleteItem" data-id="{{item._id}}">删除</text>
+    </view>
+  </view>
+
+  <!-- 已完成 -->
+  <view class="section-title completed-title" wx:if="{{completedList.length > 0}}">已完成</view>
+  <view class="wish-item card completed" wx:for="{{completedList}}" wx:key="_id">
+    <view class="wish-check checked" bindtap="completeItem" data-id="{{item._id}}" data-completed="false">✓</view>
+    <text class="wish-content completed-text">{{item.content}}</text>
+    <view class="wish-actions">
+      <text class="action-text danger" bindtap="deleteItem" data-id="{{item._id}}">删除</text>
+    </view>
+  </view>
+</view>
+
+<confirm-dialog visible="{{showConfirm}}" title="确认删除" content="删除后不可恢复，确认删除？" bind:confirm="confirmDelete" bind:cancel="showConfirm=false"></confirm-dialog>

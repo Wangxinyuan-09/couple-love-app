@@ -1,0 +1,46 @@
+/* pages/about/about.wxss */
+.about-card {
+  margin: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx;
+}
+
+.about-logo {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+
+.about-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.about-version {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 16rpx;
+}
+
+.about-desc {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.about-subtitle {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 12rpx;
+  align-self: flex-start;
+}
+
+.about-text {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+  align-self: flex-start;
+}

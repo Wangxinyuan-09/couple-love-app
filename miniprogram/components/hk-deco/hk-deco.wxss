@@ -1,0 +1,229 @@
+.hk-deco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 尺寸变体 */
+.hk-deco-small .hk-face {
+  width: 80rpx;
+  height: 68rpx;
+}
+
+.hk-deco-medium .hk-face {
+  width: 160rpx;
+  height: 136rpx;
+}
+
+.hk-deco-large .hk-face {
+  width: 240rpx;
+  height: 204rpx;
+}
+
+/* Hello Kitty 脸部 */
+.hk-face {
+  width: 160rpx;
+  height: 136rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 4rpx 16rpx rgba(255, 105, 180, 0.2);
+}
+
+/* 猫耳 */
+.hk-ear {
+  position: absolute;
+  top: -22rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: #FFFFFF;
+  border-top: 5rpx solid #FF69B4;
+}
+
+.hk-ear-left {
+  left: 14rpx;
+  border-left: 5rpx solid #FF69B4;
+  border-radius: 4rpx 18rpx 0 0;
+}
+
+.hk-ear-right {
+  right: 14rpx;
+  border-right: 5rpx solid #FF69B4;
+  border-radius: 18rpx 4rpx 0 0;
+}
+
+/* 鼻子 - 金黄色椭圆 */
+.hk-nose {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12rpx;
+  height: 10rpx;
+  background: #FFD700;
+  border-radius: 50%;
+}
+
+/* 眼睛 - 小黑点 */
+.hk-eye {
+  position: absolute;
+  top: 40%;
+  width: 8rpx;
+  height: 8rpx;
+  background: #4A3040;
+  border-radius: 50%;
+}
+
+.hk-eye-left {
+  left: 25%;
+}
+
+.hk-eye-right {
+  right: 25%;
+}
+
+/* 胡须 */
+.hk-whisker-group {
+  position: absolute;
+  top: 52%;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.hk-whisker-left {
+  left: -10rpx;
+}
+
+.hk-whisker-right {
+  right: -10rpx;
+}
+
+.hk-whisker-line {
+  width: 40rpx;
+  height: 1rpx;
+  background: rgba(74, 48, 64, 0.15);
+}
+
+.hk-whisker-mid {
+  transform: rotate(-5deg);
+}
+
+.hk-whisker-low {
+  transform: rotate(5deg);
+}
+
+/* 蝴蝶结（脸部上的） */
+.hk-bow {
+  position: absolute;
+  top: -6rpx;
+  width: 24rpx;
+  height: 16rpx;
+  background: #FF1493;
+  border-radius: 50%;
+}
+
+.hk-bow-left {
+  left: -4rpx;
+}
+
+/* 蝴蝶结独立版 */
+.hk-bow-standalone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 48rpx;
+}
+
+.hk-bow-loop {
+  width: 36rpx;
+  height: 28rpx;
+  background: #FF1493;
+  border-radius: 50%;
+}
+
+.hk-bow-loop-left {
+  margin-right: 2rpx;
+}
+
+.hk-bow-loop-right {
+  margin-left: 2rpx;
+}
+
+.hk-bow-center {
+  width: 12rpx;
+  height: 12rpx;
+  background: #FF69B4;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 猫爪独立版 */
+.hk-paw-standalone {
+  position: relative;
+  width: 48rpx;
+  height: 56rpx;
+}
+
+.hk-paw-pad {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28rpx;
+  height: 22rpx;
+  background: #FFB6C1;
+  border-radius: 50%;
+}
+
+.hk-paw-toe {
+  width: 10rpx;
+  height: 10rpx;
+  background: #FFB6C1;
+  border-radius: 50%;
+  position: absolute;
+  top: 8rpx;
+}
+
+.hk-paw-toe-1 {
+  left: 4rpx;
+}
+
+.hk-paw-toe-2 {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+}
+
+.hk-paw-toe-3 {
+  right: 4rpx;
+}
+
+/* 蝴蝶结尺寸变体 */
+.hk-deco-small .hk-bow-standalone {
+  transform: scale(0.7);
+}
+
+.hk-deco-medium .hk-bow-standalone {
+  transform: scale(1);
+}
+
+.hk-deco-large .hk-bow-standalone {
+  transform: scale(1.5);
+}
+
+/* 猫爪尺寸变体 */
+.hk-deco-small .hk-paw-standalone {
+  transform: scale(0.6);
+}
+
+.hk-deco-medium .hk-paw-standalone {
+  transform: scale(1);
+}
+
+.hk-deco-large .hk-paw-standalone {
+  transform: scale(1.5);
+}

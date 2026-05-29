@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "🎀恋爱专属",
+  "usingComponents": {
+    "couple-card": "/components/couple-card/couple-card",
+    "hk-corner": "/components/hk-corner/hk-corner",
+    "hk-section-title": "/components/hk-section-title/hk-section-title",
+    "hk-card": "/components/hk-card/hk-card",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

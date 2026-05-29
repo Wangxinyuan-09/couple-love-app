@@ -1,0 +1,154 @@
+/* pages/accounting/accounting.wxss */
+.summary-card {
+  margin: 24rpx;
+}
+
+.summary-header {
+  margin-bottom: 16rpx;
+}
+
+.summary-month {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.summary-total {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FFD6E0;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.summary-categories {
+  display: flex;
+  justify-content: space-around;
+}
+
+.cat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cat-icon {
+  font-size: 36rpx;
+}
+
+.cat-name {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+.cat-amount {
+  font-size: 24rpx;
+  color: #333333;
+  margin-top: 4rpx;
+}
+
+.add-card {
+  margin: 24rpx;
+}
+
+.amount-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 24rpx;
+}
+
+.currency {
+  font-size: 36rpx;
+  color: #333333;
+  margin-right: 8rpx;
+}
+
+.amount-input {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+  flex: 1;
+}
+
+.category-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+  flex-wrap: wrap;
+}
+
+.cat-opt {
+  padding: 12rpx 20rpx;
+  background: #F8F6F3;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.cat-opt.active {
+  background: #FFD6E0;
+  color: #FFFFFF;
+}
+
+.remark-input {
+  margin-bottom: 16rpx;
+}
+
+.date-pick {
+  margin-bottom: 24rpx;
+}
+
+.add-record-btn {
+  text-align: center;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12rpx 24rpx;
+  padding: 20rpx 24rpx;
+}
+
+.record-left {
+  flex: 1;
+}
+
+.record-cat {
+  font-size: 28rpx;
+  color: #333333;
+  display: block;
+}
+
+.record-remark {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.record-date {
+  font-size: 22rpx;
+  color: #CCCCCC;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.record-right {
+  text-align: right;
+}
+
+.record-amount {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #FF6B6B;
+  display: block;
+}
+
+.record-delete {
+  font-size: 22rpx;
+  color: #999999;
+  display: block;
+  margin-top: 4rpx;
+}

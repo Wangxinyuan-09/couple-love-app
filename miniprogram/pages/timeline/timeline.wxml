@@ -1,0 +1,52 @@
+<!-- pages/timeline/timeline.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 情侣等级 -->
+  <view class="level-card card card-bow">
+    <text class="level-icon">{{levelInfo.icon}}</text>
+    <text class="level-name">{{levelInfo.name}}</text>
+    <text class="level-desc">已相恋 {{loveDays}} 天</text>
+    <view class="level-progress">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{levelInfo.progress}}%"></view>
+      </view>
+      <text class="progress-text">距下一等级还需 {{levelInfo.daysLeft}} 天</text>
+    </view>
+  </view>
+
+  <!-- 添加时刻 -->
+  <view class="add-bar">
+    <view class="btn-primary add-btn" bindtap="showAddForm">+ 添加重要时刻</view>
+  </view>
+
+  <!-- 添加表单 -->
+  <view class="form-card card" wx:if="{{showForm}}">
+    <text class="form-title">记录重要时刻</text>
+    <input class="input-field" placeholder="时刻名称" bindinput="onTitleInput" value="{{formTitle}}" />
+    <picker mode="date" value="{{formDate}}" bindchange="onFormDateChange">
+      <view class="input-field date-pick">{{formDate || '选择日期'}} ▼</view>
+    </picker>
+    <textarea class="input-field desc-input" placeholder="描述（选填）" bindinput="onDescInput" value="{{formDesc}}" maxlength="200"></textarea>
+    <view class="form-buttons">
+      <view class="btn-primary form-btn" bindtap="submitEvent">保存</view>
+      <view class="form-btn-cancel" bindtap="hideForm">取消</view>
+    </view>
+  </view>
+
+  <!-- 时间轴 -->
+  <view class="timeline" wx:if="{{!showForm}}">
+    <empty-state wx:if="{{events.length === 0}}" text="还没有重要时刻，快添加吧～"></empty-state>
+
+    <view class="timeline-item" wx:for="{{events}}" wx:key="_id">
+      <view class="timeline-dot {{item.isAuto ? 'auto-dot' : ''}}"></view>
+      <view class="timeline-line"></view>
+      <view class="timeline-card card">
+        <text class="timeline-date">{{item.date}}</text>
+        <text class="timeline-title">{{item.title}}</text>
+        <text class="timeline-desc" wx:if="{{item.description}}">{{item.description}}</text>
+        <text class="timeline-days">{{item.daysAgo}}天前</text>
+        <text class="timeline-delete" wx:if="{{!item.isAuto}}" bindtap="deleteEvent" data-id="{{item._id}}">删除</text>
+      </view>
+    </view>
+  </view>
+</view>

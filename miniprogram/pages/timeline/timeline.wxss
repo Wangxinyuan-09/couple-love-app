@@ -1,0 +1,179 @@
+/* pages/timeline/timeline.wxss */
+.level-card {
+  text-align: center;
+  padding: 24rpx 32rpx;
+  margin: 24rpx;
+}
+
+.level-icon {
+  font-size: 48rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.level-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #FF69B4;
+  display: block;
+}
+
+.level-desc {
+  font-size: 26rpx;
+  color: #B0888A;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.level-progress {
+  margin-top: 16rpx;
+}
+
+.progress-bar {
+  background: #FFF0F5;
+  border-radius: 8rpx;
+  height: 12rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #FF69B4, #FFB6C1);
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.3s;
+}
+
+.progress-text {
+  font-size: 22rpx;
+  color: #B0888A;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.add-bar {
+  padding: 0 24rpx;
+}
+
+.add-btn {
+  text-align: center;
+  padding: 16rpx 0;
+}
+
+.form-card {
+  margin: 24rpx;
+}
+
+.form-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #4A3040;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.date-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.desc-input {
+  min-height: 120rpx;
+  margin-top: 16rpx;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 24rpx;
+}
+
+.form-btn {
+  text-align: center;
+}
+
+.form-btn-cancel {
+  text-align: center;
+  padding: 20rpx 0;
+  color: #B0888A;
+  font-size: 28rpx;
+}
+
+/* 时间轴 */
+.timeline {
+  padding: 0 24rpx 24rpx;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 48rpx;
+  margin-bottom: 32rpx;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 32rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #FF69B4;
+  z-index: 1;
+}
+
+.timeline-dot.auto-dot {
+  background: #FFB6C1;
+  border: 3rpx solid #FF69B4;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 11rpx;
+  top: 56rpx;
+  bottom: -32rpx;
+  width: 2rpx;
+  background: #FFD6E0;
+}
+
+.timeline-item:last-child .timeline-line {
+  display: none;
+}
+
+.timeline-card {
+  margin: 0;
+  padding: 16rpx 24rpx;
+}
+
+.timeline-date {
+  font-size: 22rpx;
+  color: #FF69B4;
+  display: block;
+}
+
+.timeline-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #4A3040;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.timeline-desc {
+  font-size: 26rpx;
+  color: #B0888A;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.timeline-days {
+  font-size: 22rpx;
+  color: #B0888A;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.timeline-delete {
+  font-size: 22rpx;
+  color: #FF6B6B;
+  float: right;
+}

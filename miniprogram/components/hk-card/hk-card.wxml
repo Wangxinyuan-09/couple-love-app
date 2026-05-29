@@ -1,0 +1,14 @@
+<view class="hk-card {{hasBow ? 'hk-card-bow' : ''}}">
+  <!-- 蝴蝶结装饰 -->
+  <view class="hk-card-bow-deco" wx:if="{{hasBow}}">
+    <view class="bow-loop bow-loop-left"></view>
+    <view class="bow-loop bow-loop-right"></view>
+    <view class="bow-knot"></view>
+  </view>
+  <!-- 卡片标题 -->
+  <view class="hk-card-title" wx:if="{{title}}">
+    <text class="hk-card-title-text">{{title}}</text>
+  </view>
+  <!-- 内容插槽 -->
+  <slot></slot>
+</view>

@@ -1,0 +1,19 @@
+/* components/date-picker/date-picker.wxss */
+.date-picker {
+  background: #F8F6F3;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: #999999;
+}

@@ -1,0 +1,224 @@
+<!-- pages/games/games.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner position="all"></hk-corner>
+
+  <!-- 游戏Hub -->
+  <view wx:if="{{currentView === 'hub'}}">
+    <hk-card hasBow="{{true}}">
+      <hk-section-title title="双人小游戏" icon="🐱"></hk-section-title>
+      <text class="game-subtitle">和TA一起玩，增进默契！</text>
+    </hk-card>
+
+    <view class="game-grid">
+      <view class="game-item card" bindtap="selectGame" data-game="rps">
+        <view class="game-icon-wrap" style="background: #FFE8ED;"><text class="game-emoji">✊</text></view>
+        <text class="game-name">石头剪刀布</text>
+        <text class="game-desc">经典对决，谁赢谁说了算</text>
+      </view>
+      <view class="game-item card" bindtap="selectGame" data-game="guessNum">
+        <view class="game-icon-wrap" style="background: #FFF0E0;"><text class="game-emoji">🔢</text></view>
+        <text class="game-name">猜数字</text>
+        <text class="game-desc">TA猜你选的数字</text>
+      </view>
+      <view class="game-item card" bindtap="selectGame" data-game="truthDare">
+        <view class="game-icon-wrap" style="background: #F3E5F5;"><text class="game-emoji">🔥</text></view>
+        <text class="game-name">真心话大冒险</text>
+        <text class="game-desc">随机抽取真心话或冒险</text>
+      </view>
+      <view class="game-item card" bindtap="selectGame" data-game="wordGuess">
+        <view class="game-icon-wrap" style="background: #E3F2FD;"><text class="game-emoji">💬</text></view>
+        <text class="game-name">默契猜词</text>
+        <text class="game-desc">测测你们的心有灵犀</text>
+      </view>
+    </view>
+
+    <!-- 最近对战 -->
+    <hk-card hasBow="{{false}}">
+      <hk-section-title title="最近对战记录" icon="📋"></hk-section-title>
+      <view class="game-history-item" wx:for="{{recentGames}}" wx:key="_id">
+        <text class="history-icon">{{item.icon}}</text>
+        <text class="history-name">{{item.gameName}}</text>
+        <text class="history-result">{{item.resultText}}</text>
+        <text class="history-time">{{item.date}}</text>
+      </view>
+      <empty-state wx:if="{{recentGames.length === 0}}" text="还没有对战记录哦～" theme="kitty"></empty-state>
+    </hk-card>
+  </view>
+
+  <!-- 石头剪刀布 -->
+  <view wx:if="{{currentView === 'rps'}}">
+    <hk-card hasBow="{{true}}">
+      <hk-section-title title="石头剪刀布" icon="✊"></hk-section-title>
+
+      <!-- 选择阶段 -->
+      <view wx:if="{{rpsStep === 'choose'}}">
+        <text class="rps-hint">选你的出拳！</text>
+        <view class="rps-choices">
+          <view class="rps-choice {{rpsMyChoice === 'rock' ? 'selected' : ''}}" bindtap="rpsSelectChoice" data-choice="rock">
+            <text class="rps-choice-emoji">✊</text>
+            <text class="rps-choice-label">石头</text>
+          </view>
+          <view class="rps-choice {{rpsMyChoice === 'paper' ? 'selected' : ''}}" bindtap="rpsSelectChoice" data-choice="paper">
+            <text class="rps-choice-emoji">✋</text>
+            <text class="rps-choice-label">布</text>
+          </view>
+          <view class="rps-choice {{rpsMyChoice === 'scissors' ? 'selected' : ''}}" bindtap="rpsSelectChoice" data-choice="scissors">
+            <text class="rps-choice-emoji">✌️</text>
+            <text class="rps-choice-label">剪刀</text>
+          </view>
+        </view>
+        <view class="btn-primary game-btn" bindtap="rpsSubmit" wx:if="{{rpsMyChoice}}">提交</view>
+      </view>
+
+      <!-- 等待阶段 -->
+      <view wx:if="{{rpsStep === 'waiting'}}">
+        <text class="waiting-text">🐱 你已出拳，等待对方...</text>
+        <text class="waiting-choice">{{rpsLabels[rpsMyChoice]}}</text>
+      </view>
+
+      <!-- 结果阶段 -->
+      <view wx:if="{{rpsStep === 'result'}}">
+        <view class="rps-result-display">
+          <view class="rps-result-side">
+            <text class="rps-result-label">我</text>
+            <text class="rps-result-emoji">{{rpsLabels[rpsMyChoice].split(' ')[0]}}</text>
+          </view>
+          <text class="rps-vs">VS</text>
+          <view class="rps-result-side">
+            <text class="rps-result-label">TA</text>
+            <text class="rps-result-emoji">{{rpsLabels[rpsPartnerChoice].split(' ')[0]}}</text>
+          </view>
+        </view>
+        <text class="rps-result-text">{{rpsResultText}}</text>
+        <view class="btn-primary game-btn" bindtap="rpsNewRound">再来一局</view>
+      </view>
+    </hk-card>
+    <view class="btn-small back-btn" bindtap="goBack">返回游戏列表</view>
+  </view>
+
+  <!-- 猜数字 -->
+  <view wx:if="{{currentView === 'guessNum'}}">
+    <hk-card hasBow="{{true}}">
+      <hk-section-title title="猜数字" icon="🔢"></hk-section-title>
+
+      <!-- 选择角色 -->
+      <view wx:if="{{guessStep === 'role'}}">
+        <text class="guess-role-hint">选择你的角色</text>
+        <view class="guess-roles">
+          <view class="btn-primary game-btn" bindtap="guessBeSetter">我来出题 🎯</view>
+          <view class="btn-primary game-btn guess-btn-guesser" bindtap="guessBeGuesser">我来猜 🔍</view>
+        </view>
+      </view>
+
+      <!-- 出题方 -->
+      <view wx:if="{{guessStep === 'setter'}}">
+        <text class="guess-hint">选一个1-100之间的数字：</text>
+        <input class="guess-input" type="number" placeholder="输入1-100" bindinput="onGuessSetterInput" value="{{guessSecret}}" />
+        <view class="btn-primary game-btn" bindtap="guessSetNumber">确定！等TA来猜</view>
+      </view>
+
+      <!-- 等待猜题方 -->
+      <view wx:if="{{guessStep === 'setterWait'}}">
+        <text class="waiting-text">🐱 已设好数字，等TA来猜...</text>
+        <text class="guess-secret-display">你的数字：{{guessSecret}}</text>
+      </view>
+
+      <!-- 猜题方 -->
+      <view wx:if="{{guessStep === 'guesser'}}">
+        <text class="guess-hint">猜一个1-100之间的数字：</text>
+        <input class="guess-input" type="number" placeholder="输入你的猜测" bindinput="onGuessGuesserInput" value="{{guessGuesserInput}}" />
+        <view class="btn-primary game-btn" bindtap="guessSubmitGuess">猜一下！</view>
+
+        <view class="guess-guesses">
+          <view class="guess-record" wx:for="{{guessGuesses}}" wx:key="index">
+            <text class="guess-record-num">第{{index+1}}次</text>
+            <text class="guess-record-val">{{item.num}}</text>
+            <text class="guess-record-hint {{item.result === 'higher' ? 'hint-up' : item.result === 'lower' ? 'hint-down' : 'hint-correct'}}">{{item.result === 'higher' ? '再大一点' : item.result === 'lower' ? '再小一点' : '猜对了！'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 猜对结果 -->
+      <view wx:if="{{guessStep === 'guessResult'}}">
+        <text class="guess-result-text">🎉 猜对了！数字是 {{guessSecret}}</text>
+        <text class="guess-attempts">用了 {{guessGuesses.length}} 次猜对</text>
+        <view class="btn-primary game-btn" bindtap="guessNewRound">再来一局</view>
+      </view>
+    </hk-card>
+    <view class="btn-small back-btn" bindtap="goBack">返回游戏列表</view>
+  </view>
+
+  <!-- 真心话大冒险 -->
+  <view wx:if="{{currentView === 'truthDare'}}">
+    <hk-card hasBow="{{true}}">
+      <hk-section-title title="真心话大冒险" icon="🔥"></hk-section-title>
+
+      <view class="truth-type-btns">
+        <view class="btn-primary game-btn {{truthDareType === 'truth' ? 'truth-active' : ''}}" bindtap="drawTruthDare" data-type="truth">真心话 💭</view>
+        <view class="btn-primary game-btn dare-btn {{truthDareType === 'dare' ? 'dare-active' : ''}}" bindtap="drawTruthDare" data-type="dare">大冒险 🔥</view>
+      </view>
+
+      <view wx:if="{{truthDarePrompt}}" class="truth-prompt-card">
+        <text class="truth-prompt-type">{{truthDareType === 'truth' ? '💭 真心话' : '🔥 大冒险'}}</text>
+        <text class="truth-prompt-text">{{truthDarePrompt}}</text>
+        <view class="btn-small game-btn-small" bindtap="drawTruthDare" data-type="{{truthDareType}}">再来一个</view>
+      </view>
+    </hk-card>
+    <view class="btn-small back-btn" bindtap="goBack">返回游戏列表</view>
+  </view>
+
+  <!-- 默契猜词 -->
+  <view wx:if="{{currentView === 'wordGuess'}}">
+    <hk-card hasBow="{{true}}">
+      <hk-section-title title="默契猜词" icon="💬"></hk-section-title>
+
+      <!-- 选择角色和类别 -->
+      <view wx:if="{{wordStep === 'role'}}">
+        <text class="guess-role-hint">先选类别，再选角色</text>
+        <view class="word-categories">
+          <view class="word-cat {{wordCategory === 'food' ? 'active' : ''}}" bindtap="selectWordCategory" data-cat="food">🍜 食物</view>
+          <view class="word-cat {{wordCategory === 'movie' ? 'active' : ''}}" bindtap="selectWordCategory" data-cat="movie">🎬 电影</view>
+          <view class="word-cat {{wordCategory === 'song' ? 'active' : ''}}" bindtap="selectWordCategory" data-cat="song">🎵 歌曲</view>
+          <view class="word-cat {{wordCategory === 'place' ? 'active' : ''}}" bindtap="selectWordCategory" data-cat="place">📍 地点</view>
+        </view>
+        <view class="guess-roles" wx:if="{{wordCategory}}">
+          <view class="btn-primary game-btn" bindtap="wordBeSetter">我来选词 🎯</view>
+          <view class="btn-primary game-btn guess-btn-guesser" bindtap="wordBeGuesser">我来猜 🔍</view>
+        </view>
+      </view>
+
+      <!-- 出题方选词 -->
+      <view wx:if="{{wordStep === 'setter'}}">
+        <text class="word-pool-hint">从以下词中选一个：</text>
+        <view class="word-pool">
+          <view class="word-pool-item {{wordTarget === item ? 'selected' : ''}}" wx:for="{{wordPool}}" wx:key="*this" bindtap="selectWord" data-word="{{item}}">{{item}}</view>
+        </view>
+        <view class="btn-primary game-btn" bindtap="wordSetTarget" wx:if="{{wordTarget}}">确定！等TA来猜</view>
+      </view>
+
+      <!-- 等待猜题方 -->
+      <view wx:if="{{wordStep === 'setterWait'}}">
+        <text class="waiting-text">🐱 已选好词，等TA来猜...</text>
+        <text class="guess-secret-display">你的词：{{wordTarget}}</text>
+      </view>
+
+      <!-- 猜题方 -->
+      <view wx:if="{{wordStep === 'guesser'}}">
+        <text class="guess-hint">类别提示：{{wordCategoryLabel}}，猜TA选的词：</text>
+        <input class="guess-input" placeholder="输入你的猜测" bindinput="onWordGuesserInput" value="{{wordGuesserInput}}" />
+        <view class="btn-primary game-btn" bindtap="wordSubmitGuess">猜一下！</view>
+
+        <view wx:if="{{wordGuessResult}}">
+          <text class="word-guess-result {{wordGuessResult === 'correct' ? 'correct' : 'wrong'}}">{{wordGuessResult === 'correct' ? '🎉 猜对了！' : '❌ 不对，再猜猜～'}}</text>
+        </view>
+      </view>
+
+      <!-- 猜对结果 -->
+      <view wx:if="{{wordStep === 'wordResult'}}">
+        <text class="guess-result-text">🎉 猜对了！词是「{{wordTarget}}」</text>
+        <view class="btn-primary game-btn" bindtap="wordNewRound">再来一局</view>
+      </view>
+    </hk-card>
+    <view class="btn-small back-btn" bindtap="goBack">返回游戏列表</view>
+  </view>
+</view>

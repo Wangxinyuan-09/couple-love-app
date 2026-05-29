@@ -1,0 +1,72 @@
+<!-- pages/anniversary/anniversary.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 新增按钮 -->
+  <view class="add-bar">
+    <view class="btn-primary add-btn" bindtap="showAddForm">+ 新增纪念日</view>
+  </view>
+
+  <!-- 新增/编辑表单 -->
+  <view class="form-card card" wx:if="{{showForm}}">
+    <view class="form-title">{{editingId ? '编辑纪念日' : '新增纪念日'}}</view>
+    <view class="form-group">
+      <text class="form-label">名称</text>
+      <input class="input-field" placeholder="例如：恋爱纪念日" bindinput="onNameInput" value="{{formName}}" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{formDate}}" bindchange="onDateChange">
+        <view class="input-field picker-field">
+          {{formDate || '请选择日期'}} ▼
+        </view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <input class="input-field" placeholder="写点什么..." bindinput="onRemarkInput" value="{{formRemark}}" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">提前提醒</text>
+      <view class="remind-options">
+        <view class="remind-opt {{formRemindDays === 1 ? 'active' : ''}}" bindtap="setRemindDays" data-days="1">1天</view>
+        <view class="remind-opt {{formRemindDays === 3 ? 'active' : ''}}" bindtap="setRemindDays" data-days="3">3天</view>
+        <view class="remind-opt {{formRemindDays === 7 ? 'active' : ''}}" bindtap="setRemindDays" data-days="7">7天</view>
+      </view>
+    </view>
+    <view class="form-group">
+      <view class="repeat-row">
+        <text class="form-label">每年重复</text>
+        <switch checked="{{formIsRepeat}}" bindchange="onRepeatChange" color="#FFD6E0" />
+      </view>
+    </view>
+    <view class="form-buttons">
+      <view class="btn-primary form-btn" bindtap="submitForm">保存</view>
+      <view class="form-btn-cancel" bindtap="hideForm">取消</view>
+    </view>
+  </view>
+
+  <!-- 纪念日列表 -->
+  <view wx:if="{{!showForm}}">
+    <empty-state wx:if="{{list.length === 0}}" text="还没有纪念日，快来添加吧～"></empty-state>
+    <view class="anniversary-item card" wx:for="{{list}}" wx:key="_id">
+      <view class="anni-header">
+        <text class="anni-name {{item.daysUntil <= 7 ? 'near' : ''}}">{{item.name}}</text>
+        <text class="anni-days {{item.daysUntil <= 7 ? 'near' : ''}}">
+          {{item.daysUntil === 0 ? '就是今天！' : '还有' + item.daysUntil + '天'}}
+        </text>
+      </view>
+      <text class="anni-date">{{item.date}}</text>
+      <text class="anni-remark" wx:if="{{item.remark}}">{{item.remark}}</text>
+      <view class="anni-tags">
+        <text class="tag tag-pending" wx:if="{{item.isRepeat}}">每年重复</text>
+        <text class="tag tag-accepted">提前{{item.remindDays}}天提醒</text>
+      </view>
+      <view class="anni-actions">
+        <text class="action-text" bindtap="editItem" data-id="{{item._id}}" data-index="{{index}}">编辑</text>
+        <text class="action-text danger" bindtap="deleteItem" data-id="{{item._id}}">删除</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<confirm-dialog visible="{{showConfirm}}" title="确认删除" content="删除后不可恢复，确认删除该纪念日？" bind:confirm="confirmDelete" bind:cancel="showConfirm=false"></confirm-dialog>

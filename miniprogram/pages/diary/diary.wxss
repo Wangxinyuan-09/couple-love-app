@@ -1,0 +1,107 @@
+/* pages/diary/diary.wxss */
+.write-card {
+  margin: 24rpx;
+}
+
+.diary-input {
+  width: 100%;
+  min-height: 200rpx;
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.6;
+  padding: 0;
+}
+
+.write-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.char-count {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.publish-btn {
+  padding: 12rpx 32rpx;
+  font-size: 26rpx;
+}
+
+.diary-item {
+  margin: 16rpx 24rpx;
+}
+
+.diary-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.diary-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.diary-meta {
+  flex: 1;
+}
+
+.diary-who {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.diary-time {
+  font-size: 22rpx;
+  color: #999999;
+  margin-left: 12rpx;
+}
+
+.delete-btn {
+  font-size: 24rpx;
+  color: #FF6B6B;
+}
+
+.diary-content {
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+.comment-section {
+  background: #F8F6F3;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.comment-item {
+  margin-bottom: 8rpx;
+  font-size: 26rpx;
+}
+
+.comment-who {
+  color: #FFD6E0;
+  font-weight: bold;
+}
+
+.comment-text {
+  color: #666666;
+}
+
+.comment-input-area {
+  margin-top: 8rpx;
+}
+
+.comment-input {
+  background: #F8F6F3;
+  border-radius: 12rpx;
+  padding: 12rpx 20rpx;
+  font-size: 26rpx;
+}

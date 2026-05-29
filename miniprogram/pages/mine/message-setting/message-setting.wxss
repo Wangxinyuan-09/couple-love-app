@@ -1,0 +1,28 @@
+/* pages/mine/message-setting/message-setting.wxss */
+.setting-card {
+  margin: 24rpx;
+}
+
+.setting-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-name {
+  font-size: 28rpx;
+  color: #333333;
+}

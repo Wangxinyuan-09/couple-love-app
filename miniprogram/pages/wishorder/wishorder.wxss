@@ -1,0 +1,113 @@
+/* pages/wishorder/wishorder.wxss */
+.wish-tags {
+  margin: 24rpx;
+}
+
+.tags-title {
+  font-size: 28rpx;
+  color: #666666;
+  margin-bottom: 16rpx;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.wish-tag {
+  padding: 12rpx 20rpx;
+  background: #FFE8ED;
+  color: #FFB6C8;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+}
+
+.wish-tag:active {
+  background: #FFD6E0;
+  color: #FFFFFF;
+}
+
+.custom-input {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  margin: 24rpx;
+}
+
+.wish-input {
+  flex: 1;
+  background: #F8F6F3;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.send-btn {
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+}
+
+.order-item {
+  margin: 16rpx 24rpx;
+}
+
+.order-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.order-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+}
+
+.order-who {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.order-content {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.order-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.order-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.accept-btn {
+  background: #D6EEFF;
+  color: #1890FF;
+}
+
+.complete-btn {
+  background: #D6F5D6;
+  color: #52C41A;
+}
+
+.reject-btn {
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+.revoke-btn {
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  background: #F5F1EB;
+  color: #999999;
+}

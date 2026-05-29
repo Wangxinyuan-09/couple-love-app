@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "🎀趣味工具",
+  "usingComponents": {
+    "hk-corner": "/components/hk-corner/hk-corner",
+    "hk-section-title": "/components/hk-section-title/hk-section-title",
+    "hk-card": "/components/hk-card/hk-card",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

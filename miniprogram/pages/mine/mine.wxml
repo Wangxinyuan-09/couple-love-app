@@ -1,0 +1,102 @@
+<!-- pages/mine/mine.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 情侣信息卡片 -->
+  <view class="profile-card card">
+    <view class="profile-row">
+      <button class="avatar-edit-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="profile-avatar" src="{{userInfo.avatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
+        <text class="edit-badge">编辑</text>
+      </button>
+      <view class="profile-info" bindtap="showEditNameDialog">
+        <text class="profile-name">{{userInfo.nickName || '我'}}</text>
+        <text class="edit-hint">点击修改昵称 ›</text>
+      </view>
+    </view>
+
+    <view class="love-info" bindtap="showDatePickerDialog">
+      <text class="love-heart">❤️</text>
+      <text class="love-days">已相恋 {{loveDays}} 天</text>
+      <text class="love-date">起始日期：{{loveStartDate}}</text>
+      <text class="edit-hint">点击修改 ›</text>
+    </view>
+
+    <view class="profile-row">
+      <image class="profile-avatar" src="{{partnerInfo.avatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="profile-info" bindtap="showEditPartnerNameDialog">
+        <text class="profile-name">{{partnerInfo.customNickName || partnerInfo.nickName || '伴侣'}}</text>
+        <text class="edit-hint">点击修改备注名 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-card card">
+    <view class="menu-item" bindtap="goUnbind">
+      <text class="menu-text">解绑情侣</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goMessageSetting">
+      <text class="menu-text">消息设置</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goDataManage">
+      <text class="menu-text">数据管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu-card card">
+    <view class="menu-item" bindtap="goAgreement">
+      <text class="menu-text">用户服务协议</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPrivacy">
+      <text class="menu-text">隐私政策</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goAbout">
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>
+
+<!-- 修改昵称弹窗 -->
+<view class="dialog-mask" wx:if="{{showEditName}}" catchtap="hideEditNameDialog">
+  <view class="dialog-box" catchtap="">
+    <text class="dialog-title">修改昵称</text>
+    <input class="dialog-input" value="{{editNickName}}" bindinput="onEditNameInput" placeholder="输入新昵称" focus="{{showEditName}}" />
+    <view class="dialog-buttons">
+      <view class="dialog-btn cancel-btn" catchtap="hideEditNameDialog">取消</view>
+      <view class="dialog-btn confirm-btn" catchtap="confirmEditName">确认</view>
+    </view>
+  </view>
+</view>
+
+<!-- 修改伴侣备注名弹窗 -->
+<view class="dialog-mask" wx:if="{{showEditPartnerName}}" catchtap="hideEditPartnerNameDialog">
+  <view class="dialog-box" catchtap="">
+    <text class="dialog-title">修改伴侣备注名</text>
+    <text class="dialog-subtitle">仅在你的设备上显示</text>
+    <input class="dialog-input" value="{{editPartnerNickName}}" bindinput="onEditPartnerNameInput" placeholder="给TA起个专属称呼" focus="{{showEditPartnerName}}" />
+    <view class="dialog-buttons">
+      <view class="dialog-btn cancel-btn" catchtap="hideEditPartnerNameDialog">取消</view>
+      <view class="dialog-btn confirm-btn" catchtap="confirmEditPartnerName">确认</view>
+    </view>
+  </view>
+</view>
+
+<!-- 修改恋爱日期弹窗 -->
+<view class="dialog-mask" wx:if="{{showDatePicker}}" catchtap="hideDatePickerDialog">
+  <view class="dialog-box" catchtap="">
+    <text class="dialog-title">选择恋爱起始日期</text>
+    <picker mode="date" value="{{loveStartDate}}" start="2000-01-01" end="2030-12-31" bindchange="onDateChange">
+      <view class="dialog-date-pick">
+        <text>{{loveStartDate || '请选择日期'}}</text>
+        <text class="pick-arrow">点击日历选择 ›</text>
+      </view>
+    </picker>
+    <view class="dialog-btn cancel-btn" catchtap="hideDatePickerDialog" style="margin-top:24rpx;width:100%;text-align:center;">关闭</view>
+  </view>
+</view>

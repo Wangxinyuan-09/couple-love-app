@@ -1,0 +1,45 @@
+<!-- pages/privacy/privacy.wxml -->
+<view class="page-container">
+  <view class="legal-card card">
+    <text class="legal-title">隐私政策</text>
+    <text class="legal-updated">更新日期：2026年5月28日</text>
+    <scroll-view class="legal-content" scroll-y>
+      <text class="legal-section">一、信息收集</text>
+      <text class="legal-text">1.1 我们仅收集您主动提供的微信头像和昵称，用于情侣绑定和页面展示。</text>
+      <text class="legal-text">1.2 我们不收集您的手机号、身份证号、银行卡号等敏感个人信息。</text>
+      <text class="legal-text">1.3 您在使用小程序功能时产生的互动数据（纪念日、相册、打卡、愿望清单、心愿点单、聊天记录、日记、记账等）将存储在微信云开发平台。</text>
+
+      <text class="legal-section">二、信息使用</text>
+      <text class="legal-text">2.1 收集的信息仅用于提供小程序核心功能服务，包括情侣绑定验证、互动内容展示、纪念日提醒推送等。</text>
+      <text class="legal-text">2.2 我们不会将您的个人信息用于本协议未载明的其他目的。</text>
+      <text class="legal-text">2.3 我们不会将您的个人信息共享给任何第三方机构或个人。</text>
+
+      <text class="legal-section">三、信息存储与安全</text>
+      <text class="legal-text">3.1 所有用户数据存储在微信云开发平台，享有微信云开发的安全保障机制。</text>
+      <text class="legal-text">3.2 情侣互动数据仅绑定双方可见，采用基础权限隔离措施，非绑定用户无法查询对应数据。</text>
+      <text class="legal-text">3.3 我们承诺不对外泄露情侣私密数据，不进行数据出售、转让或商业利用。</text>
+      <text class="legal-text">3.4 我们采用合理的安全技术措施保护您的信息，防止数据遭到未经授权的访问、公开披露、使用、修改、损坏或丢失。</text>
+
+      <text class="legal-section">四、信息共享与披露</text>
+      <text class="legal-text">4.1 除以下情形外，我们不会共享您的个人信息：</text>
+      <text class="legal-text">4.1.1 获得您明确同意后共享；</text>
+      <text class="legal-text">4.1.2 基于法律法规、法律程序、诉讼或政府主管部门强制性要求。</text>
+      <text class="legal-text">4.2 本小程序不接入任何第三方广告SDK、统计分析SDK等。</text>
+
+      <text class="legal-section">五、您的权利</text>
+      <text class="legal-text">5.1 您有权随时访问、管理、删除您在本小程序中产生的数据。</text>
+      <text class="legal-text">5.2 您有权通过"数据管理"功能一键清空特定类型数据。</text>
+      <text class="legal-text">5.3 您有权通过"解绑"功能解除情侣绑定关系，解绑后数据保留7天供确认，7天后自动清理。</text>
+      <text class="legal-text">5.4 您有权通过"消息设置"控制纪念日提醒和新订单推送的开关。</text>
+
+      <text class="legal-section">六、未成年人保护</text>
+      <text class="legal-text">6.1 本小程序不面向未成年人提供服务。如果您是未成年人，请在监护人指导下使用。</text>
+
+      <text class="legal-section">七、政策变更</text>
+      <text class="legal-text">7.1 我们可能适时修订本政策内容。修订后的政策将在小程序内公示，若您继续使用即视为同意修订后的隐私政策。</text>
+
+      <text class="legal-section">八、联系我们</text>
+      <text class="legal-text">8.1 如对本隐私政策有任何疑问、意见或建议，请通过小程序内"关于我们"页面提供的联系方式与我们联系。</text>
+    </scroll-view>
+  </view>
+</view>

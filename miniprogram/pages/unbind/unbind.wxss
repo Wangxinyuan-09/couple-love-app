@@ -1,0 +1,47 @@
+/* pages/unbind/unbind.wxss */
+.unbind-card {
+  margin: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 32rpx;
+}
+
+.unbind-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.unbind-desc {
+  font-size: 26rpx;
+  color: #999999;
+  text-align: center;
+  margin-bottom: 32rpx;
+  line-height: 1.5;
+}
+
+.unbind-btn {
+  width: 60%;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: 24rpx;
+}
+
+.cancel-btn {
+  width: 60%;
+  text-align: center;
+  padding: 20rpx 0;
+}
+
+.unbind-actions {
+  display: flex;
+  gap: 24rpx;
+  width: 100%;
+}
+
+.unbind-actions .unbind-btn,
+.unbind-actions .cancel-btn {
+  flex: 1;
+}

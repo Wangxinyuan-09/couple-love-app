@@ -1,0 +1,17 @@
+<!-- pages/mine/data-manage/data-manage.wxml -->
+<view class="page-container">
+  <view class="manage-card card">
+    <text class="manage-title">数据管理</text>
+    <text class="manage-desc">清空操作不可恢复，请谨慎操作</text>
+
+    <view class="manage-item" wx:for="{{manageItems}}" wx:key="type">
+      <view class="manage-left">
+        <text class="manage-name">{{item.name}}</text>
+        <text class="manage-count">{{item.count}}条记录</text>
+      </view>
+      <view class="btn-danger btn-small" bindtap="clearData" data-type="{{item.type}}" data-name="{{item.name}}">清空</view>
+    </view>
+  </view>
+</view>
+
+<confirm-dialog visible="{{showConfirm}}" title="确认清空" content="确认清空所有{{confirmName}}？此操作不可恢复！" danger="{{true}}" bind:confirm="doClear" bind:cancel="showConfirm=false"></confirm-dialog>

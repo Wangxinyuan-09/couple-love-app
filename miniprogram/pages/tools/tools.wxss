@@ -1,0 +1,251 @@
+/* pages/tools/tools.wxss */
+.tool-section {
+  margin: 24rpx;
+}
+
+.tool-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.tool-desc {
+  font-size: 26rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.tool-btn {
+  text-align: center;
+  padding: 16rpx 0;
+  width: 60%;
+  margin: 0 auto;
+}
+
+.result-btn {
+  background: #F5F1EB;
+  color: #FFD6E0;
+  margin-top: 16rpx;
+}
+
+.quiz-progress {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.quiz-question {
+  font-size: 30rpx;
+  color: #333333;
+  display: block;
+  margin-bottom: 24rpx;
+  font-weight: bold;
+}
+
+.quiz-options {
+  margin-bottom: 24rpx;
+}
+
+.quiz-opt {
+  padding: 20rpx 24rpx;
+  background: #F8F6F3;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.quiz-opt.selected {
+  background: #FFD6E0;
+  color: #FFFFFF;
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+
+.quiz-nav-btn {
+  text-align: center;
+  padding: 16rpx 32rpx;
+  font-size: 28rpx;
+}
+
+.result-score {
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #FFD6E0;
+  display: block;
+  text-align: center;
+  margin: 16rpx 0;
+}
+
+.result-desc {
+  font-size: 28rpx;
+  color: #333333;
+  display: block;
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.result-detail {
+  font-size: 26rpx;
+  color: #999999;
+  display: block;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.draw-options {
+  display: flex;
+  justify-content: space-around;
+  gap: 16rpx;
+}
+
+.draw-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.draw-icon-wrap {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.draw-icon {
+  font-size: 40rpx;
+}
+
+.draw-label {
+  font-size: 24rpx;
+  color: #333333;
+}
+
+.draw-result {
+  margin-top: 24rpx;
+  text-align: center;
+  padding: 24rpx;
+  background: #FFF5F7;
+  border-radius: 12rpx;
+}
+
+.draw-result-text {
+  font-size: 32rpx;
+  color: #FF1493;
+  font-weight: bold;
+}
+
+/* 趣味测评网格 */
+.test-grid {
+  display: flex;
+  justify-content: space-around;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.test-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.test-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8rpx;
+}
+
+.test-emoji {
+  font-size: 40rpx;
+}
+
+.test-name {
+  font-size: 24rpx;
+  color: #4A3040;
+}
+
+/* 爱情温度计结果 */
+.thermo-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32rpx;
+  margin: 32rpx 0;
+}
+
+.thermo-bar {
+  width: 40rpx;
+  height: 200rpx;
+  background: #FFE8ED;
+  border-radius: 20rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.thermo-fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(180deg, #FF1493, #FF69B4, #FFB6C1);
+  border-radius: 20rpx;
+  transition: height 0.5s;
+}
+
+.thermo-score {
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #FF1493;
+}
+
+.thermo-desc {
+  font-size: 28rpx;
+  color: #4A3040;
+  display: block;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+/* 性格配色结果 */
+.color-result-display {
+  text-align: center;
+  margin: 24rpx 0;
+}
+
+.color-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.color-profile-icon {
+  font-size: 40rpx;
+}
+
+.color-profile-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF1493;
+}
+
+.color-profile-desc {
+  font-size: 28rpx;
+  color: #4A3040;
+  line-height: 1.6;
+}

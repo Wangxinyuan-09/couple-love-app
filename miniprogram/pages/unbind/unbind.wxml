@@ -1,0 +1,28 @@
+<!-- pages/unbind/unbind.wxml -->
+<view class="page-container">
+  <!-- 正常绑定状态 -->
+  <view class="unbind-card card" wx:if="{{coupleStatus === 'bound'}}">
+    <text class="unbind-title">解绑情侣</text>
+    <text class="unbind-desc">解绑需对方确认，确认后数据保留7天</text>
+    <view class="btn-danger unbind-btn" bindtap="initUnbind">发起解绑</view>
+  </view>
+
+  <!-- 解绑中 - 发起方 -->
+  <view class="unbind-card card" wx:if="{{coupleStatus === 'unbinding' && isInitiator}}">
+    <text class="unbind-title">等待对方确认</text>
+    <text class="unbind-desc">您已发起解绑，正在等待对方确认</text>
+    <view class="btn-primary cancel-btn" bindtap="cancelUnbind">取消解绑</view>
+  </view>
+
+  <!-- 解绑中 - 被发起方 -->
+  <view class="unbind-card card" wx:if="{{coupleStatus === 'unbinding' && !isInitiator}}">
+    <text class="unbind-title">对方请求解绑</text>
+    <text class="unbind-desc">对方希望解除绑定，请确认或拒绝</text>
+    <view class="unbind-actions">
+      <view class="btn-danger unbind-btn" bindtap="confirmUnbind">确认解绑</view>
+      <view class="btn-primary cancel-btn" bindtap="rejectUnbind">拒绝</view>
+    </view>
+  </view>
+</view>
+
+<confirm-dialog visible="{{showConfirm}}" title="{{confirmTitle}}" content="{{confirmContent}}" danger="{{confirmDanger}}" bind:confirm="doConfirm" bind:cancel="showConfirm=false"></confirm-dialog>

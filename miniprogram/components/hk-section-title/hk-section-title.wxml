@@ -1,0 +1,21 @@
+<view class="hk-section-title">
+  <!-- 左侧胡须 -->
+  <view class="hk-whisker-side hk-whisker-left-side">
+    <view class="whisker-line whisker-line-1"></view>
+    <view class="whisker-line whisker-line-2"></view>
+    <view class="whisker-line whisker-line-3"></view>
+  </view>
+
+  <!-- 标题文字 -->
+  <view class="hk-title-wrap">
+    <text class="hk-title-icon" wx:if="{{icon}}">{{icon}}</text>
+    <text class="hk-title-text">{{title}}</text>
+  </view>
+
+  <!-- 右侧胡须 -->
+  <view class="hk-whisker-side hk-whisker-right-side">
+    <view class="whisker-line whisker-line-1"></view>
+    <view class="whisker-line whisker-line-2"></view>
+    <view class="whisker-line whisker-line-3"></view>
+  </view>
+</view>

@@ -1,0 +1,131 @@
+<!-- pages/fun-interact/fun-interact.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner position="all"></hk-corner>
+
+  <!-- Tab导航 -->
+  <view class="interact-tabs">
+    <view class="tab-item {{activeTab === 'gifts' ? 'active' : ''}}" bindtap="switchTab" data-tab="gifts">🎁 礼物</view>
+    <view class="tab-item {{activeTab === 'moments' ? 'active' : ''}}" bindtap="switchTab" data-tab="moments">📝 甜蜜</view>
+    <view class="tab-item {{activeTab === 'doodle' ? 'active' : ''}}" bindtap="switchTab" data-tab="doodle">🎨 涂鸦</view>
+    <view class="tab-item {{activeTab === 'tree' ? 'active' : ''}}" bindtap="switchTab" data-tab="tree">🌳 爱心树</view>
+  </view>
+
+  <!-- 礼物Tab -->
+  <view wx:if="{{activeTab === 'gifts'}}">
+    <!-- 送礼物 -->
+    <hk-card hasBow="{{true}}">
+      <hk-section-title title="送个礼物给TA" icon="🎁"></hk-section-title>
+      <text class="section-desc">选一个可爱的虚拟礼物送给你的TA</text>
+      <view class="gift-grid">
+        <view class="gift-item" wx:for="{{gifts}}" wx:key="type" bindtap="sendGift" data-type="{{item.type}}" data-name="{{item.name}}">
+          <text class="gift-emoji">{{item.icon}}</text>
+          <text class="gift-name">{{item.name}}</text>
+        </view>
+      </view>
+    </hk-card>
+
+    <!-- 贴纸收集 -->
+    <hk-card hasBow="{{false}}">
+      <hk-section-title title="贴纸收集" icon="🐱"></hk-section-title>
+      <text class="section-desc">每日打卡可获得随机贴纸</text>
+      <view class="sticker-grid">
+        <view class="sticker-item {{item.earned ? 'earned' : 'locked'}}" wx:for="{{stickers}}" wx:key="type">
+          <text class="sticker-emoji">{{item.earned ? item.icon : '🔒'}}</text>
+          <text class="sticker-name">{{item.name}}</text>
+        </view>
+      </view>
+    </hk-card>
+
+    <!-- 礼物记录 -->
+    <hk-card hasBow="{{false}}">
+      <hk-section-title title="礼物记录" icon="💌"></hk-section-title>
+      <empty-state wx:if="{{giftHistory.length === 0}}" text="还没有收到礼物哦～" theme="kitty"></empty-state>
+      <view class="gift-record" wx:for="{{giftHistory}}" wx:key="_id">
+        <text class="gift-r-icon">{{giftsMap[item.giftType].icon}}</text>
+        <view class="gift-r-info">
+          <text class="gift-r-name">{{giftsMap[item.giftType].name}}</text>
+          <text class="gift-r-who">{{item.sentBy === myOpenid ? '我' : 'TA'}}送的</text>
+        </view>
+        <text class="gift-r-time">{{item.date}}</text>
+      </view>
+    </hk-card>
+  </view>
+
+  <!-- 甜蜜时刻Tab -->
+  <view wx:if="{{activeTab === 'moments'}}">
+    <hk-card hasBow="{{true}}">
+      <hk-section-title title="记录甜蜜时刻" icon="📝"></hk-section-title>
+      <textarea class="moment-input" placeholder="今天什么让你觉得甜蜜？" maxlength="100" bindinput="onMomentInput" value="{{momentText}}"></textarea>
+      <view class="btn-primary btn-small moment-btn" bindtap="addMoment">记录甜蜜</view>
+    </hk-card>
+
+    <view class="moments-list">
+      <view class="moment-item card" wx:for="{{moments}}" wx:key="_id">
+        <view class="moment-header">
+          <text class="moment-who">{{item.sentBy === myOpenid ? '我' : 'TA'}}</text>
+          <text class="moment-time">{{item.date}}</text>
+        </view>
+        <text class="moment-text">{{item.content}}</text>
+      </view>
+    </view>
+    <empty-state wx:if="{{moments.length === 0}}" text="还没有甜蜜时刻，快来记录吧～" theme="kitty"></empty-state>
+  </view>
+
+  <!-- 涂鸦Tab -->
+  <view wx:if="{{activeTab === 'doodle'}}">
+    <hk-card hasBow="{{true}}">
+      <text class="doodle-prompt">🎨 今日主题：{{doodleTheme}}</text>
+      <canvas type="2d" id="doodleCanvas" class="doodle-canvas" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd"></canvas>
+      <view class="doodle-tools">
+        <view class="color-btn {{doodleColor === item ? 'active' : ''}}" wx:for="{{doodleColors}}" wx:key="*this" bindtap="setDoodleColor" data-color="{{item}}" style="background: {{item}};"></view>
+      </view>
+      <view class="doodle-actions">
+        <view class="btn-primary btn-small" bindtap="saveDoodle">保存涂鸦</view>
+        <view class="btn-small doodle-clear-btn" bindtap="clearDoodle">清空</view>
+      </view>
+    </hk-card>
+
+    <!-- 对方的涂鸦 -->
+    <hk-card hasBow="{{false}}">
+      <hk-section-title title="TA的涂鸦" icon="🖼️"></hk-section-title>
+      <view class="doodle-gallery">
+        <image wx:for="{{partnerDoodles}}" wx:key="_id" class="doodle-thumb" src="{{item.fileID}}" mode="aspectFit" bindtap="previewDoodle" data-src="{{item.fileID}}"></image>
+      </view>
+      <empty-state wx:if="{{partnerDoodles.length === 0}}" text="TA还没有画涂鸦～" theme="kitty"></empty-state>
+    </hk-card>
+  </view>
+
+  <!-- 爱心树Tab -->
+  <view wx:if="{{activeTab === 'tree'}}">
+    <hk-card hasBow="{{true}}">
+      <hk-section-title title="爱心树" icon="🌳"></hk-section-title>
+      <view class="tree-visual">
+        <view class="tree-stage tree-stage-{{treeLevel}}">
+          <view class="tree-top" wx:if="{{treeLevel >= 3}}"></view>
+          <view class="tree-trunk"></view>
+          <view class="tree-leaves" wx:if="{{treeLevel >= 4}}"></view>
+          <view class="tree-flowers" wx:if="{{treeLevel >= 5}}"></view>
+          <view class="tree-fruits" wx:if="{{treeLevel >= 6}}"></view>
+        </view>
+      </view>
+      <view class="tree-info">
+        <text class="tree-level-name">{{treeLevelName}}</text>
+        <view class="tree-progress-bar">
+          <view class="tree-progress-fill" style="width: {{treeProgress}}%"></view>
+        </view>
+        <text class="tree-points">成长值：{{growthPoints}} {{nextLevelPoints ? '/ 距下一等级还需' + (nextLevelPoints - growthPoints) : '（已满级）'}}</text>
+      </view>
+    </hk-card>
+
+    <!-- 成长记录 -->
+    <hk-card hasBow="{{false}}">
+      <hk-section-title title="成长记录" icon="📋"></hk-section-title>
+      <view class="growth-log-item" wx:for="{{growthLog}}" wx:key="_id">
+        <text class="log-icon">{{item.icon}}</text>
+        <text class="log-desc">{{item.desc}}</text>
+        <text class="log-points">+{{item.points}}</text>
+      </view>
+      <empty-state wx:if="{{growthLog.length === 0}}" text="完成打卡和任务让爱心树成长吧～" theme="kitty"></empty-state>
+    </hk-card>
+  </view>
+</view>

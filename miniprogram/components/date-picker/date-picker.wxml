@@ -1,0 +1,8 @@
+<!-- components/date-picker/date-picker.wxml -->
+<view class="date-picker" catchtap="showPicker">
+  <text class="picker-text">{{displayValue || placeholder || '请选择日期'}}</text>
+  <text class="picker-arrow">▼</text>
+</view>
+
+<picker mode="date" value="{{value}}" start="{{start || '1900-01-01'}}" end="{{end || '2099-12-31'}}" bindchange="onChange" id="datePicker">
+</picker>

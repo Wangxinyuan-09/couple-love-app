@@ -1,0 +1,16 @@
+<!-- pages/mine/message-setting/message-setting.wxml -->
+<view class="page-container">
+  <view class="setting-card card">
+    <text class="setting-title">消息设置</text>
+
+    <view class="setting-item">
+      <text class="setting-name">纪念日提醒</text>
+      <switch checked="{{anniversaryRemind}}" bindchange="toggleAnniversary" color="#FFD6E0" />
+    </view>
+
+    <view class="setting-item">
+      <text class="setting-name">新点单订单推送</text>
+      <switch checked="{{newOrderPush}}" bindchange="toggleNewOrder" color="#FFD6E0" />
+    </view>
+  </view>
+</view>

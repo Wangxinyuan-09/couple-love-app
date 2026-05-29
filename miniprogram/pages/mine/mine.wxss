@@ -1,0 +1,196 @@
+/* pages/mine/mine.wxss */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx;
+  margin: 24rpx;
+  gap: 16rpx;
+}
+
+.profile-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  width: 100%;
+  justify-content: center;
+}
+
+.profile-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 4rpx solid #FFD6E0;
+}
+
+.profile-name {
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-hint {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+/* 头像编辑按钮 */
+.avatar-edit-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: normal;
+}
+
+.avatar-edit-btn::after {
+  border: none;
+}
+
+.edit-badge {
+  font-size: 20rpx;
+  color: #FFD6E0;
+  margin-top: 4rpx;
+}
+
+/* 恋爱天数 */
+.love-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 32rpx;
+  background: #FFF5F7;
+  border-radius: 12rpx;
+  width: 100%;
+}
+
+.love-heart {
+  font-size: 32rpx;
+}
+
+.love-days {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FFD6E0;
+}
+
+.love-date {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.menu-card {
+  margin: 24rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.menu-arrow {
+  font-size: 28rpx;
+  color: #CCCCCC;
+}
+
+/* 弹窗样式 */
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-box {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  width: 560rpx;
+  padding: 40rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dialog-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.dialog-input {
+  width: 100%;
+  background: #F8F6F3;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  margin-bottom: 32rpx;
+}
+
+.dialog-date-pick {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: #F8F6F3;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.pick-arrow {
+  font-size: 26rpx;
+  color: #FFD6E0;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 24rpx;
+  width: 100%;
+}
+
+.dialog-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+}
+
+.cancel-btn {
+  background: #F5F1EB;
+  color: #666666;
+}
+
+.confirm-btn {
+  background: #FFD6E0;
+  color: #FFFFFF;
+}

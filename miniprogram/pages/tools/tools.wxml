@@ -1,0 +1,142 @@
+<!-- pages/tools/tools.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner position="all"></hk-corner>
+
+  <!-- 默契问答 -->
+  <hk-card hasBow="{{true}}">
+    <hk-section-title title="默契问答" icon="💝"></hk-section-title>
+
+    <!-- 未开始 -->
+    <view class="quiz-start" wx:if="{{quizStep === 'start'}}">
+      <text class="tool-desc">20道趣味选择题，测测你们的默契度！</text>
+      <view class="btn-primary tool-btn" bindtap="startQuiz">开始答题</view>
+      <view class="btn-primary tool-btn result-btn" bindtap="viewQuizResult" wx:if="{{hasAnswered}}">查看结果</view>
+    </view>
+
+    <!-- 答题中 -->
+    <view class="quiz-area" wx:if="{{quizStep === 'answering'}}">
+      <text class="quiz-progress">{{currentQ + 1}}/20</text>
+      <text class="quiz-question">{{questions[currentQ].question}}</text>
+      <view class="quiz-options">
+        <view class="quiz-opt {{myAnswers[currentQ] === index ? 'selected' : ''}}" wx:for="{{questions[currentQ].options}}" wx:key="index" wx:for-index="index" wx:for-item="option" bindtap="selectAnswer" data-index="{{index}}">
+          {{option}}
+        </view>
+      </view>
+      <view class="quiz-nav">
+        <view class="quiz-nav-btn" bindtap="prevQuestion" wx:if="{{currentQ > 0}}">上一题</view>
+        <view class="btn-primary quiz-nav-btn" bindtap="nextQuestion">{{currentQ < 19 ? '下一题' : '提交'}}</view>
+      </view>
+    </view>
+
+    <!-- 结果展示 -->
+    <view class="quiz-result" wx:if="{{quizStep === 'result'}}">
+      <text class="result-score">{{quizResult.score}}分</text>
+      <text class="result-desc">{{quizResult.score >= 80 ? '默契满分！你们就是天生一对～' : quizResult.score >= 60 ? '还不错哦，继续深入了解吧～' : quizResult.score >= 40 ? '还需多了解对方哦～' : '看来还需要更多时间磨合呢～'}}</text>
+      <text class="result-detail">答对 {{quizResult.matchCount}}/{{quizResult.total}} 题</text>
+      <view class="btn-primary tool-btn" bindtap="startQuiz">重新答题</view>
+    </view>
+  </hk-card>
+
+  <!-- 随机抽签 -->
+  <hk-card hasBow="{{false}}">
+    <hk-section-title title="随机抽签" icon="🎲"></hk-section-title>
+    <text class="tool-desc">选择不了？让命运来决定！</text>
+    <view class="draw-options">
+      <view class="draw-item" bindtap="drawLottery" data-type="datePlace">
+        <view class="draw-icon-wrap" style="background: #FFE8ED;"><text class="draw-icon">💕</text></view>
+        <text class="draw-label">约会地点</text>
+      </view>
+      <view class="draw-item" bindtap="drawLottery" data-type="dinnerChoice">
+        <view class="draw-icon-wrap" style="background: #FFF0E0;"><text class="draw-icon">🍽️</text></view>
+        <text class="draw-label">晚餐选择</text>
+      </view>
+      <view class="draw-item" bindtap="drawLottery" data-type="houseworkAssign">
+        <view class="draw-icon-wrap" style="background: #E8F5E9;"><text class="draw-icon">🏠</text></view>
+        <text class="draw-label">家务分配</text>
+      </view>
+    </view>
+
+    <!-- 抽签结果 -->
+    <view class="draw-result" wx:if="{{drawResult}}">
+      <text class="draw-result-text">🎉 {{drawResult}}</text>
+    </view>
+  </hk-card>
+
+  <!-- 趣味测评 -->
+  <hk-card hasBow="{{true}}">
+    <hk-section-title title="趣味测评" icon="🧪"></hk-section-title>
+    <text class="tool-desc">测测你们的爱情温度和性格搭配</text>
+    <view class="test-grid">
+      <view class="test-item" bindtap="startLoveThermo">
+        <view class="test-icon-wrap" style="background: #FFE8ED;"><text class="test-emoji">🌡️</text></view>
+        <text class="test-name">爱情温度计</text>
+      </view>
+      <view class="test-item" bindtap="startColorTest">
+        <view class="test-icon-wrap" style="background: #E3F2FD;"><text class="test-emoji">🎨</text></view>
+        <text class="test-name">性格配色</text>
+      </view>
+      <view class="test-item" bindtap="startQuickQuiz">
+        <view class="test-icon-wrap" style="background: #FFF0E0;"><text class="test-emoji">⚡</text></view>
+        <text class="test-name">默契挑战</text>
+      </view>
+    </view>
+  </hk-card>
+
+  <!-- 爱情温度计答题 -->
+  <hk-card hasBow="{{false}}" wx:if="{{thermoStep === 'answering'}}">
+    <hk-section-title title="爱情温度计" icon="🌡️"></hk-section-title>
+    <text class="quiz-progress">{{thermoCurrentQ + 1}}/5</text>
+    <text class="quiz-question">{{thermoQuestions[thermoCurrentQ].question}}</text>
+    <view class="quiz-options">
+      <view class="quiz-opt {{thermoAnswers[thermoCurrentQ] === index ? 'selected' : ''}}" wx:for="{{thermoQuestions[thermoCurrentQ].options}}" wx:key="index" wx:for-index="index" wx:for-item="option" bindtap="selectThermoAnswer" data-index="{{index}}">
+        {{option}}
+      </view>
+    </view>
+    <view class="quiz-nav">
+      <view class="quiz-nav-btn" bindtap="prevThermoQuestion" wx:if="{{thermoCurrentQ > 0}}">上一题</view>
+      <view class="btn-primary quiz-nav-btn" bindtap="nextThermoQuestion">{{thermoCurrentQ < 4 ? '下一题' : '查看结果'}}</view>
+    </view>
+  </hk-card>
+
+  <!-- 温度计结果 -->
+  <hk-card hasBow="{{false}}" wx:if="{{thermoStep === 'result'}}">
+    <hk-section-title title="爱情温度计结果" icon="🌡️"></hk-section-title>
+    <view class="thermo-display">
+      <view class="thermo-bar">
+        <view class="thermo-fill" style="height: {{thermoScore}}%;"></view>
+      </view>
+      <text class="thermo-score">{{thermoScore}}°</text>
+    </view>
+    <text class="thermo-desc">{{thermoScore >= 80 ? '🔥 热恋期！你们的爱情非常甜蜜～' : thermoScore >= 60 ? '💕 温暖期！你们的感情很稳定～' : thermoScore >= 40 ? '🌱 成长期！你们正在互相了解～' : '❄️ 冷却期...需要更多甜蜜互动哦～'}}</text>
+    <view class="btn-primary tool-btn" bindtap="startLoveThermo">重新测试</view>
+  </hk-card>
+
+  <!-- 性格配色答题 -->
+  <hk-card hasBow="{{false}}" wx:if="{{colorStep === 'answering'}}">
+    <hk-section-title title="性格配色" icon="🎨"></hk-section-title>
+    <text class="quiz-progress">{{colorCurrentQ + 1}}/8</text>
+    <text class="quiz-question">{{colorQuestions[colorCurrentQ].question}}</text>
+    <view class="quiz-options">
+      <view class="quiz-opt {{colorAnswers[colorCurrentQ] === index ? 'selected' : ''}}" wx:for="{{colorQuestions[colorCurrentQ].options}}" wx:key="index" wx:for-index="index" wx:for-item="option" bindtap="selectColorAnswer" data-index="{{index}}">
+        {{option}}
+      </view>
+    </view>
+    <view class="quiz-nav">
+      <view class="quiz-nav-btn" bindtap="prevColorQuestion" wx:if="{{colorCurrentQ > 0}}">上一题</view>
+      <view class="btn-primary quiz-nav-btn" bindtap="nextColorQuestion">{{colorCurrentQ < 7 ? '下一题' : '查看结果'}}</view>
+    </view>
+  </hk-card>
+
+  <!-- 性格配色结果 -->
+  <hk-card hasBow="{{false}}" wx:if="{{colorStep === 'result'}}">
+    <hk-section-title title="性格配色结果" icon="🎨"></hk-section-title>
+    <view class="color-result-display">
+      <view class="color-profile">
+        <text class="color-profile-icon">{{colorResult.icon}}</text>
+        <text class="color-profile-name">{{colorResult.name}}</text>
+      </view>
+      <text class="color-profile-desc">{{colorResult.desc}}</text>
+    </view>
+    <view class="btn-primary tool-btn" bindtap="startColorTest">重新测试</view>
+  </hk-card>
+</view>

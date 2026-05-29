@@ -1,0 +1,459 @@
+/* 全局样式 - Hello Kitty风格恋爱专属小程序 */
+
+page {
+  --primary-color: #FF69B4;
+  --primary-dark: #FF1493;
+  --primary-light: #FFB6C1;
+  --bg-color: #FFF0F5;
+  --text-color: #4A3040;
+  --text-light: #B0888A;
+  --white: #FFFFFF;
+  --accent-color: #FF1493;
+  --card-shadow: 0 4rpx 20rpx rgba(255, 105, 180, 0.1);
+  --card-radius: 24rpx;
+  --btn-radius: 28rpx;
+
+  /* Hello Kitty 主题变量 */
+  --hk-ear-color: #FF69B4;
+  --hk-ear-inner: #FFB6C1;
+  --hk-bow-color: #FF1493;
+  --hk-bow-center: #FF69B4;
+  --hk-nose-color: #FFD700;
+  --hk-whisker-color: rgba(74, 48, 64, 0.15);
+  --hk-pattern-opacity: 0.06;
+  --hk-border-radius: 24rpx;
+
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 卡片样式 + 蝴蝶结装饰 */
+.card {
+  background: var(--white);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 32rpx;
+  margin: 24rpx;
+  position: relative;
+}
+
+/* Hello Kitty 蝴蝶结装饰（卡片顶部） - CSS绘制完整蝴蝶结 */
+.card-bow::before {
+  content: '';
+  position: absolute;
+  top: -24rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64rpx;
+  height: 32rpx;
+  background: var(--hk-bow-color);
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  box-shadow: -32rpx 0 0 var(--hk-ear-inner),
+               32rpx 0 0 var(--hk-ear-inner);
+}
+
+.card-bow::after {
+  content: '';
+  position: absolute;
+  top: -8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 12rpx;
+  background: var(--hk-bow-center);
+  border-radius: 50%;
+}
+
+/* 通用按钮 - Hello Kitty粉渐变 + 猫耳装饰 */
+.btn-primary {
+  background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+  color: var(--white);
+  border-radius: var(--btn-radius);
+  border: none;
+  font-size: 28rpx;
+  padding: 20rpx 48rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 105, 180, 0.3);
+  position: relative;
+  overflow: visible;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: -6rpx;
+  left: 8rpx;
+  width: 0;
+  height: 0;
+  border-left: 6rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-bottom: 8rpx solid #FF1493;
+  opacity: 0.6;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -6rpx;
+  right: 8rpx;
+  width: 0;
+  height: 0;
+  border-left: 6rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-bottom: 8rpx solid #FF1493;
+  opacity: 0.6;
+}
+
+/* 小按钮 */
+.btn-small {
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+/* 危险按钮 */
+.btn-danger {
+  background: #FF6B6B;
+  color: var(--white);
+  border-radius: 28rpx;
+  border: none;
+  font-size: 28rpx;
+  padding: 20rpx 48rpx;
+  text-align: center;
+}
+
+.btn-danger::after {
+  border: none;
+}
+
+/* 页面容器 - Hello Kitty爪印背景 */
+.page-container {
+  min-height: 100vh;
+  background: var(--bg-color);
+  padding-bottom: env(safe-area-inset-bottom);
+  position: relative;
+}
+
+/* 空数据提示 - Hello Kitty猫脸 */
+.empty-tip {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 28rpx;
+  padding: 80rpx 0;
+}
+
+.empty-tip::before {
+  content: '';
+  display: block;
+  width: 80rpx;
+  height: 68rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+  margin: 0 auto 8rpx;
+  position: relative;
+  box-shadow: 0 2rpx 8rpx rgba(255, 105, 180, 0.2),
+              -12rpx -16rpx 0 -8rpx #FFFFFF,
+              -14rpx -18rpx 0 -6rpx var(--hk-ear-color),
+              12rpx -16rpx 0 -8rpx #FFFFFF,
+              14rpx -18rpx 0 -6rpx var(--hk-ear-color),
+              0 24rpx 0 4rpx var(--hk-nose-color);
+}
+
+/* 列表项 - Hello Kitty左侧标记条 */
+.list-item {
+  background: var(--white);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 24rpx 32rpx;
+  margin: 16rpx 24rpx;
+  position: relative;
+}
+
+.list-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6rpx;
+  height: 100%;
+  background: linear-gradient(180deg, var(--primary-color), var(--primary-light), transparent);
+  border-radius: 6rpx 0 0 6rpx;
+}
+
+/* 输入框 */
+.input-field {
+  background: #FFF0F5;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: var(--text-color);
+  border: 1rpx solid #FFB6C1;
+}
+
+/* 分割线 - Hello Kitty蝴蝶结装饰 */
+.divider {
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
+  margin: 24rpx 0;
+  position: relative;
+}
+
+.divider::after {
+  content: '🎀';
+  position: absolute;
+  top: -12rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20rpx;
+}
+
+/* 标签 - Hello Kitty蝴蝶结前缀 */
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+}
+
+.tag::before {
+  content: '🎀';
+  font-size: 16rpx;
+  margin-right: 4rpx;
+}
+
+/* 状态标签颜色 - Hello Kitty风格 */
+.tag-pending {
+  background: #FFE4E8;
+  color: #B0888A;
+}
+
+.tag-accepted {
+  background: #D6EEFF;
+  color: #1890FF;
+}
+
+.tag-completed {
+  background: #D6F5D6;
+  color: #52C41A;
+}
+
+.tag-rejected {
+  background: #FFE0B2;
+  color: #FF9800;
+}
+
+/* 底部安全区域 */
+.safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 20rpx);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Hello Kitty装饰 - 猫咪爪印按钮效果 */
+.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow: 0 2rpx 8rpx rgba(255, 105, 180, 0.4);
+}
+
+/* 情侣等级徽章 */
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 16rpx;
+  background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+  color: #FFFFFF;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+/* ===== Hello Kitty 全局装饰类 ===== */
+
+/* 页面顶部标题栏 - 猫耳装饰 */
+.hk-page-header {
+  position: relative;
+  text-align: center;
+  padding: 32rpx 0 24rpx;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--primary-dark);
+}
+
+.hk-page-header::before {
+  content: '';
+  position: absolute;
+  top: -16rpx;
+  left: 30%;
+  width: 0;
+  height: 0;
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-bottom: 20rpx solid var(--hk-ear-color);
+  border-radius: 4rpx 4rpx 0 0;
+}
+
+.hk-page-header::after {
+  content: '';
+  position: absolute;
+  top: -16rpx;
+  right: 30%;
+  width: 0;
+  height: 0;
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-bottom: 20rpx solid var(--hk-ear-color);
+  border-radius: 4rpx 4rpx 0 0;
+}
+
+/* 胡须装饰 - 用于标题或区域分隔 */
+.hk-whiskers {
+  position: relative;
+  padding: 8rpx 0;
+  display: inline-block;
+}
+
+.hk-whiskers::before,
+.hk-whiskers::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 48rpx;
+  height: 1rpx;
+  background: var(--hk-whisker-color);
+}
+
+.hk-whiskers::before {
+  left: -56rpx;
+  box-shadow: 0 -10rpx 0 var(--hk-whisker-color), 0 10rpx 0 var(--hk-whisker-color);
+}
+
+.hk-whiskers::after {
+  right: -56rpx;
+  box-shadow: 0 -10rpx 0 var(--hk-whisker-color), 0 10rpx 0 var(--hk-whisker-color);
+}
+
+/* Hello Kitty 脸部装饰 - CSS绘制 */
+.hk-face {
+  width: 120rpx;
+  height: 100rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+  position: relative;
+  margin: 0 auto;
+  box-shadow: 0 4rpx 16rpx rgba(255, 105, 180, 0.2);
+}
+
+.hk-face::before {
+  content: '';
+  position: absolute;
+  top: -20rpx;
+  left: 10rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: #FFFFFF;
+  border-left: 4rpx solid var(--hk-ear-color);
+  border-top: 4rpx solid var(--hk-ear-color);
+  border-radius: 4rpx 16rpx 0 0;
+}
+
+.hk-face::after {
+  content: '';
+  position: absolute;
+  top: -20rpx;
+  right: 10rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: #FFFFFF;
+  border-right: 4rpx solid var(--hk-ear-color);
+  border-top: 4rpx solid var(--hk-ear-color);
+  border-radius: 16rpx 4rpx 0 0;
+  box-shadow: 0 48rpx 0 4rpx var(--hk-nose-color);
+}
+
+/* Hello Kitty 蝴蝶结装饰 - 独立使用 */
+.hk-bow {
+  width: 48rpx;
+  height: 24rpx;
+  position: relative;
+  margin: 0 auto;
+}
+
+.hk-bow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20rpx;
+  height: 20rpx;
+  background: var(--hk-bow-color);
+  border-radius: 50% 50% 0 50%;
+}
+
+.hk-bow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 20rpx;
+  height: 20rpx;
+  background: var(--hk-bow-color);
+  border-radius: 50% 50% 50% 0;
+}
+
+/* 爪印装饰 - 小圆点组合 */
+.hk-paw {
+  width: 40rpx;
+  height: 48rpx;
+  position: relative;
+}
+
+.hk-paw::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rpx;
+  height: 20rpx;
+  background: var(--primary-light);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.hk-paw::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8rpx;
+  height: 8rpx;
+  background: var(--primary-light);
+  border-radius: 50%;
+  box-shadow: -10rpx 4rpx 0 var(--primary-light),
+              10rpx 4rpx 0 var(--primary-light);
+  opacity: 0.6;
+}
+
+/* 爪印背景图案 - 应用于页面容器 */
+.hk-pattern-bg::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle, rgba(255, 105, 180, 0.04) 1rpx, transparent 1rpx),
+                    radial-gradient(circle, rgba(255, 105, 180, 0.03) 2rpx, transparent 2rpx);
+  background-size: 60rpx 60rpx, 120rpx 120rpx;
+  background-position: 0 0, 30rpx 30rpx;
+  pointer-events: none;
+  z-index: 0;
+}

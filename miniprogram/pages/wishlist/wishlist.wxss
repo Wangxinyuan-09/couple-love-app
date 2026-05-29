@@ -1,0 +1,85 @@
+/* pages/wishlist/wishlist.wxss */
+.add-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  margin: 24rpx;
+}
+
+.add-input {
+  flex: 1;
+  background: #F8F6F3;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.add-btn {
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #999999;
+  padding: 16rpx 24rpx 8rpx;
+}
+
+.completed-title {
+  margin-top: 24rpx;
+}
+
+.wish-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  margin: 8rpx 24rpx;
+  gap: 12rpx;
+}
+
+.wish-item.completed {
+  opacity: 0.7;
+}
+
+.wish-check {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 3rpx solid #CCCCCC;
+}
+
+.wish-check.checked {
+  background: #52C41A;
+  border-color: #52C41A;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+}
+
+.wish-content {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.completed-text {
+  color: #999999;
+}
+
+.wish-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: #1890FF;
+}
+
+.action-text.danger {
+  color: #FF6B6B;
+}

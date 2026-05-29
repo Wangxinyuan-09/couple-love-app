@@ -1,0 +1,41 @@
+<!-- pages/agreement/agreement.wxml -->
+<view class="page-container">
+  <view class="legal-card card">
+    <text class="legal-title">用户服务协议</text>
+    <text class="legal-updated">更新日期：2026年5月28日</text>
+    <scroll-view class="legal-content" scroll-y>
+      <text class="legal-section">一、服务内容</text>
+      <text class="legal-text">1.1 本小程序（以下简称"恋爱专属"）是一款面向已绑定情侣用户的私人互动工具，提供纪念日管理、相册共享、打卡记录、愿望清单、心愿点单、悄悄话聊天、心情日记、默契问答、随机抽签、情侣记账等功能服务。</text>
+      <text class="legal-text">1.2 本小程序仅支持一对一情侣绑定使用，不提供陌生人交友、同城匹配、相亲、公开社交广场等功能。</text>
+      <text class="legal-text">1.3 用户在使用本小程序前，应仔细阅读本协议并充分理解各项条款内容。</text>
+
+      <text class="legal-section">二、用户注册与绑定</text>
+      <text class="legal-text">2.1 用户通过微信授权登录获取头像和昵称，无需手机号注册。</text>
+      <text class="legal-text">2.2 一个微信账号仅能绑定一位伴侣，通过邀请码或扫码完成配对。解绑后方可重新绑定。</text>
+      <text class="legal-text">2.3 用户应确保提供的个人信息真实有效，不得冒用他人身份。</text>
+
+      <text class="legal-section">三、数据安全与隐私</text>
+      <text class="legal-text">3.1 所有情侣互动数据仅绑定双方可见，非绑定用户无法查看他人数据。</text>
+      <text class="legal-text">3.2 我们承诺不对外泄露、出售、转让用户的情侣私密数据。</text>
+      <text class="legal-text">3.3 用户可随时通过数据管理功能清空个人数据，或通过解绑功能解除绑定关系。</text>
+      <text class="legal-text">3.4 解绑后数据保留7天，7天后自动清理。</text>
+
+      <text class="legal-section">四、用户行为规范</text>
+      <text class="legal-text">4.1 用户不得利用本小程序从事任何违法、违规或违反公序良俗的活动。</text>
+      <text class="legal-text">4.2 禁止发布低俗、色情、暴力、歧视等不良内容。</text>
+      <text class="legal-text">4.3 禁止利用本小程序进行商业推广、广告发布等行为。</text>
+
+      <text class="legal-section">五、免责声明</text>
+      <text class="legal-text">5.1 本小程序提供的服务为免费工具类服务，不涉及付费充值功能。</text>
+      <text class="legal-text">5.2 因不可抗力、系统故障等原因导致服务中断，我们不承担赔偿责任。</text>
+      <text class="legal-text">5.3 用户因自身操作导致数据丢失，我们不承担数据恢复责任。</text>
+
+      <text class="legal-section">六、协议变更</text>
+      <text class="legal-text">6.1 我们有权根据法律法规及业务需要对本协议进行修改，修改后的协议将在小程序内公示。</text>
+      <text class="legal-text">6.2 用户继续使用本小程序即视为同意修改后的协议。</text>
+
+      <text class="legal-section">七、联系我们</text>
+      <text class="legal-text">7.1 如对本协议有任何疑问，请通过小程序内"关于我们"页面提供的联系方式与我们联系。</text>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,127 @@
+/* pages/dailycheck/dailycheck.wxss */
+.stats-card {
+  margin: 24rpx;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FFD6E0;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #EEEEEE;
+}
+
+.check-card {
+  margin: 24rpx;
+  padding: 32rpx;
+}
+
+.check-status-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.check-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  border-radius: 16rpx;
+  background: #F8F6F3;
+}
+
+.check-person.checked {
+  background: #D6F5D6;
+}
+
+.check-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-bottom: 12rpx;
+}
+
+.check-name {
+  font-size: 24rpx;
+  color: #333333;
+}
+
+.check-badge {
+  font-size: 22rpx;
+  margin-top: 8rpx;
+}
+
+.check-heart {
+  font-size: 36rpx;
+}
+
+.check-btn-area {
+  display: flex;
+  justify-content: center;
+}
+
+.check-btn {
+  width: 60%;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 32rpx;
+}
+
+.checked-tip {
+  text-align: center;
+  color: #52C41A;
+  font-size: 28rpx;
+}
+
+.history-card {
+  margin: 24rpx;
+}
+
+.history-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.history-date {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.history-who {
+  font-size: 26rpx;
+  color: #999999;
+}

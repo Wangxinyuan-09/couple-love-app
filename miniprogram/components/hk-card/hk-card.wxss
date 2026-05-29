@@ -1,0 +1,94 @@
+.hk-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 105, 180, 0.1);
+  padding: 32rpx;
+  margin: 24rpx;
+  position: relative;
+  overflow: visible;
+}
+
+/* 猫耳式卡片顶部圆角 */
+.hk-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24rpx;
+  height: 24rpx;
+  background: #FFF0F5;
+  border-bottom: 3rpx solid #FFB6C1;
+  border-right: 3rpx solid #FFB6C1;
+  border-radius: 0 0 24rpx 0;
+  z-index: 1;
+}
+
+.hk-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24rpx;
+  height: 24rpx;
+  background: #FFF0F5;
+  border-bottom: 3rpx solid #FFB6C1;
+  border-left: 3rpx solid #FFB6C1;
+  border-radius: 0 0 0 24rpx;
+  z-index: 1;
+}
+
+/* 猫爪背景纹理 */
+.hk-card-bg {
+  background-image: radial-gradient(circle, rgba(255, 182, 193, 0.06) 1rpx, transparent 1rpx);
+  background-size: 32rpx 32rpx;
+}
+
+/* 蝴蝶结装饰 */
+.hk-card-bow-deco {
+  position: absolute;
+  top: -20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.bow-loop {
+  width: 32rpx;
+  height: 24rpx;
+  background: #FF1493;
+  border-radius: 50%;
+}
+
+.bow-loop-left {
+  margin-right: 2rpx;
+}
+
+.bow-loop-right {
+  margin-left: 2rpx;
+}
+
+.bow-knot {
+  width: 10rpx;
+  height: 10rpx;
+  background: #FF69B4;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 卡片标题 */
+.hk-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.hk-card-title-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF1493;
+}

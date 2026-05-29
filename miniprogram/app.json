@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/anniversary/anniversary",
+    "pages/album/album",
+    "pages/dailycheck/dailycheck",
+    "pages/wishlist/wishlist",
+    "pages/wishorder/wishorder",
+    "pages/mine/mine",
+    "pages/chat/chat",
+    "pages/diary/diary",
+    "pages/tools/tools",
+    "pages/accounting/accounting",
+    "pages/records/records",
+    "pages/agreement/agreement",
+    "pages/privacy/privacy",
+    "pages/about/about",
+    "pages/unbind/unbind",
+    "pages/mine/message-setting/message-setting",
+    "pages/mine/data-manage/data-manage",
+    "pages/games/games",
+    "pages/daily-task/daily-task",
+    "pages/timeline/timeline",
+    "pages/fun-interact/fun-interact"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF69B4",
+    "navigationBarTitleText": "🎀恋爱专属",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF0F5",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF69B4",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "记录",
+        "iconPath": "images/icons/record.png",
+        "selectedIconPath": "images/icons/record-active.png"
+      },
+      {
+        "pagePath": "pages/tools/tools",
+        "text": "工具",
+        "iconPath": "images/icons/tool.png",
+        "selectedIconPath": "images/icons/tool-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/icons/mine.png",
+        "selectedIconPath": "images/icons/mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

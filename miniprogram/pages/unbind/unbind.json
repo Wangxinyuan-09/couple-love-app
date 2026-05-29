@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "解绑情侣",
+  "usingComponents": {
+    "confirm-dialog": "/components/confirm-dialog/confirm-dialog"
+  }
+}

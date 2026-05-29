@@ -1,0 +1,84 @@
+<!-- pages/login/login.wxml -->
+<view class="login-page hk-pattern-bg">
+  <hk-corner />
+  <!-- 顶部装饰 -->
+  <view class="login-header">
+    <text class="login-title">恋爱专属</text>
+    <text class="login-subtitle">属于你们的甜蜜空间</text>
+  </view>
+
+  <!-- 未登录状态：显示登录按钮 -->
+  <view class="login-section" wx:if="{{!isLoggedIn}}">
+    <view class="login-card">
+      <image class="login-logo" src="/images/icons/heart-logo.png" mode="aspectFit"></image>
+      <text class="login-desc">使用微信账号快速登录</text>
+
+      <!-- 头像选择 -->
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar-preview" src="{{tempAvatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
+        <text class="avatar-tip">点击选择头像</text>
+      </button>
+
+      <!-- 昵称输入 -->
+      <view class="nickname-wrap">
+        <input class="nickname-input" type="nickname" placeholder="请输入昵称" bindinput="onNicknameInput" value="{{tempNickName}}" />
+      </view>
+
+      <view class="btn-primary login-btn" bindtap="doLogin">确认登录</view>
+    </view>
+  </view>
+
+  <!-- 已登录但未绑定：显示绑定界面 -->
+  <view class="bind-section" wx:if="{{isLoggedIn && !isBound}}">
+    <view class="user-info-bar">
+      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <text class="user-name">{{userInfo.nickName}}</text>
+    </view>
+
+    <view class="bind-card" wx:if="{{bindStep === 'choose'}}">
+      <text class="bind-title">绑定你的伴侣</text>
+      <text class="bind-desc">一人生成邀请码，另一人输入邀请码完成绑定</text>
+      <view class="bind-buttons">
+        <view class="btn-primary bind-btn" bindtap="generateCode">生成邀请码</view>
+        <view class="btn-primary bind-btn bind-btn-outline" bindtap="showInputCode">输入邀请码</view>
+      </view>
+    </view>
+
+    <!-- 生成邀请码 -->
+    <view class="bind-card" wx:if="{{bindStep === 'showCode'}}">
+      <text class="bind-title">你的邀请码</text>
+      <view class="invite-code-box">
+        <text class="invite-code">{{inviteCode}}</text>
+      </view>
+      <text class="bind-desc">将此邀请码分享给伴侣，对方输入即可完成绑定</text>
+      <view class="btn-primary bind-btn copy-btn" bindtap="copyCode">复制邀请码</view>
+      <view class="btn-back" bindtap="backToChoose">返回</view>
+    </view>
+
+    <!-- 输入邀请码 -->
+    <view class="bind-card" wx:if="{{bindStep === 'inputCode'}}">
+      <text class="bind-title">输入邀请码</text>
+      <view class="code-input-box">
+        <input class="code-input" type="number" maxlength="6" placeholder="请输入6位邀请码" bindinput="onCodeInput" value="{{inputCode}}" />
+      </view>
+      <view class="btn-primary bind-btn" bindtap="bindCouple">确认绑定</view>
+      <view class="btn-back" bindtap="backToChoose">返回</view>
+    </view>
+  </view>
+
+  <!-- 已绑定：显示提示 -->
+  <view class="bound-section" wx:if="{{isLoggedIn && isBound}}">
+    <view class="bind-card">
+      <text class="bind-title">已绑定</text>
+      <text class="bind-desc">你和伴侣已成功绑定，快去首页看看吧～</text>
+      <view class="btn-primary bind-btn" bindtap="goHome">进入首页</view>
+    </view>
+  </view>
+</view>
+
+<!-- 用户协议入口 -->
+<view class="agreement-entry">
+  <text class="agreement-text" bindtap="goAgreement">用户服务协议</text>
+  <text class="agreement-divider">|</text>
+  <text class="agreement-text" bindtap="goPrivacy">隐私政策</text>
+</view>

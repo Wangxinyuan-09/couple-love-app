@@ -1,0 +1,67 @@
+/* components/confirm-dialog/confirm-dialog.wxss */
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-box {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  width: 560rpx;
+  padding: 48rpx 32rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dialog-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.dialog-content {
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 48rpx;
+}
+
+.dialog-buttons {
+  display: flex;
+  width: 100%;
+  gap: 24rpx;
+}
+
+.dialog-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+}
+
+.cancel-btn {
+  background: #F5F1EB;
+  color: #666666;
+}
+
+.confirm-btn {
+  background: #FFD6E0;
+  color: #FFFFFF;
+}
+
+/* 危险确认样式 */
+.confirm-btn.danger {
+  background: #FF6B6B;
+}

@@ -1,0 +1,27 @@
+/* components/status-tag/status-tag.wxss */
+.status-tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.tag-pending {
+  background: #E0E0E0;
+  color: #666666;
+}
+
+.tag-accepted {
+  background: #D6EEFF;
+  color: #1890FF;
+}
+
+.tag-completed {
+  background: #D6F5D6;
+  color: #52C41A;
+}
+
+.tag-rejected {
+  background: #FFE0B2;
+  color: #FF9800;
+}

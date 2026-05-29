@@ -1,0 +1,73 @@
+<!-- pages/index/index.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner position="all"></hk-corner>
+
+  <!-- 情侣卡片 -->
+  <couple-card></couple-card>
+
+  <!-- 功能入口网格 -->
+  <hk-card hasBow="{{true}}">
+    <hk-section-title title="恋爱功能" icon="🎀"></hk-section-title>
+    <view class="func-grid">
+      <view class="func-item" bindtap="goAnniversary">
+        <view class="func-icon-wrap" style="background: #FFE8ED;"><text class="func-icon">💝</text></view>
+        <text class="func-text">纪念日</text>
+      </view>
+      <view class="func-item" bindtap="goAlbum">
+        <view class="func-icon-wrap" style="background: #FFF0E0;"><text class="func-icon">📷</text></view>
+        <text class="func-text">情侣相册</text>
+      </view>
+      <view class="func-item" bindtap="goDailycheck">
+        <view class="func-icon-wrap" style="background: #E8F5E9;"><text class="func-icon">✅</text></view>
+        <text class="func-text">每日打卡</text>
+      </view>
+      <view class="func-item" bindtap="goWishlist">
+        <view class="func-icon-wrap" style="background: #E3F2FD;"><text class="func-icon">🌟</text></view>
+        <text class="func-text">愿望清单</text>
+      </view>
+      <view class="func-item" bindtap="goWishorder">
+        <view class="func-icon-wrap" style="background: #FFF3E0;"><text class="func-icon">💌</text></view>
+        <text class="func-text">心愿点单</text>
+      </view>
+      <view class="func-item" bindtap="goChat">
+        <view class="func-icon-wrap" style="background: #F3E5F5;"><text class="func-icon">💬</text></view>
+        <text class="func-text">悄悄话</text>
+      </view>
+      <view class="func-item" bindtap="goGames">
+        <view class="func-icon-wrap" style="background: #FCE4EC;"><text class="func-icon">🎮</text></view>
+        <text class="func-text">双人游戏</text>
+      </view>
+      <view class="func-item" bindtap="goFunInteract">
+        <view class="func-icon-wrap" style="background: #FFF8E1;"><text class="func-icon">🎨</text></view>
+        <text class="func-text">趣味互动</text>
+      </view>
+      <view class="func-item" bindtap="goDailyTask">
+        <view class="func-icon-wrap" style="background: #E8F5E9;"><text class="func-icon">🐱</text></view>
+        <text class="func-text">每日任务</text>
+      </view>
+    </view>
+  </hk-card>
+
+  <!-- 今日打卡状态 -->
+  <hk-card hasBow="{{false}}" bindtap="goDailycheck">
+    <hk-section-title title="今日打卡" icon="✅"></hk-section-title>
+    <view class="today-status">
+      <view class="check-status {{myChecked ? 'checked' : 'unchecked'}}">
+        <text>{{myChecked ? '已打卡' : '未打卡'}}</text>
+      </view>
+      <text class="check-heart">❤️</text>
+      <view class="check-status {{partnerChecked ? 'checked' : 'unchecked'}}">
+        <text>{{partnerChecked ? 'TA已打卡' : 'TA未打卡'}}</text>
+      </view>
+    </view>
+  </hk-card>
+
+  <!-- 即将到来的纪念日 -->
+  <hk-card hasBow="{{false}}" wx:if="{{upcomingAnniversary}}" bindtap="goAnniversary">
+    <hk-section-title title="即将到来" icon="💝"></hk-section-title>
+    <view class="reminder-content">
+      <text class="reminder-name">{{upcomingAnniversary.name}}</text>
+      <text class="reminder-days">还有 {{upcomingAnniversary.daysUntil}} 天</text>
+    </view>
+  </hk-card>
+</view>

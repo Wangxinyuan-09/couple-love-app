@@ -1,0 +1,59 @@
+.hk-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 0;
+  margin-bottom: 16rpx;
+}
+
+/* 胡须组 */
+.hk-whisker-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  width: 40rpx;
+}
+
+.hk-whisker-left-side {
+  margin-right: 16rpx;
+}
+
+.hk-whisker-right-side {
+  margin-left: 16rpx;
+}
+
+/* 胡须线条 */
+.whisker-line {
+  height: 1rpx;
+  background: rgba(74, 48, 64, 0.12);
+  width: 40rpx;
+}
+
+.whisker-line-1 {
+  transform: rotate(-5deg);
+}
+
+.whisker-line-2 {
+  width: 36rpx;
+}
+
+.whisker-line-3 {
+  transform: rotate(5deg);
+}
+
+/* 标题容器 */
+.hk-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.hk-title-icon {
+  font-size: 28rpx;
+}
+
+.hk-title-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF1493;
+}

@@ -1,0 +1,46 @@
+<!-- pages/wishorder/wishorder.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <!-- 快捷心愿标签 -->
+  <view class="wish-tags card">
+    <text class="tags-title">一键选择心愿</text>
+    <view class="tag-list">
+      <view class="wish-tag" wx:for="{{presetWishes}}" wx:key="index" bindtap="selectPreset" data-content="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义输入 -->
+  <view class="custom-input card">
+    <input class="wish-input" placeholder="自定义心愿（20字以内）" maxlength="20" bindinput="onWishInput" value="{{wishContent}}" />
+    <view class="btn-primary send-btn" bindtap="createOrder">发布心愿</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <empty-state wx:if="{{orders.length === 0}}" text="还没有心愿订单，快来下单吧～"></empty-state>
+
+  <view class="order-item card" wx:for="{{orders}}" wx:key="_id">
+    <view class="order-header">
+      <image class="order-avatar" src="{{item.createdBy === myOpenid ? userInfo.avatarUrl : partnerInfo.avatarUrl}}" mode="aspectFill"></image>
+      <text class="order-who">{{item.createdBy === myOpenid ? '我' : 'TA'}}</text>
+      <status-tag status="{{item.status}}"></status-tag>
+    </view>
+    <text class="order-content">{{item.content}}</text>
+    <view class="order-time">
+      <text>{{formatTime(item.createTime)}}</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="order-actions" wx:if="{{item.status === 'pending' && item.createdBy !== myOpenid}}">
+      <view class="btn-primary btn-small accept-btn" bindtap="acceptOrder" data-id="{{item._id}}">接单</view>
+      <view class="btn-danger btn-small reject-btn" bindtap="rejectOrder" data-id="{{item._id}}">拒绝</view>
+    </view>
+    <view class="order-actions" wx:if="{{item.status === 'accepted' && item.createdBy !== myOpenid}}">
+      <view class="btn-primary btn-small complete-btn" bindtap="completeOrder" data-id="{{item._id}}">确认完成</view>
+    </view>
+    <view class="order-actions" wx:if="{{item.status === 'pending' && item.createdBy === myOpenid}}">
+      <view class="btn-small revoke-btn" bindtap="revokeOrder" data-id="{{item._id}}">撤回</view>
+    </view>
+  </view>
+</view>

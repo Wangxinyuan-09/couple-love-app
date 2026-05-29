@@ -1,0 +1,22 @@
+<!-- pages/about/about.wxml -->
+<view class="page-container hk-pattern-bg">
+  <hk-corner />
+  <view class="about-card card">
+    <text class="about-logo">💕</text>
+    <text class="about-name">恋爱专属</text>
+    <text class="about-version">版本 1.0.0</text>
+    <text class="about-desc">属于你们的甜蜜空间</text>
+    <text class="about-desc">仅支持一对一情侣绑定使用</text>
+  </view>
+
+  <view class="about-card card">
+    <text class="about-subtitle">产品定位</text>
+    <text class="about-text">工具-生活服务类小程序，为情侣提供私密互动工具。</text>
+  </view>
+
+  <view class="about-card card">
+    <text class="about-subtitle">联系我们</text>
+    <text class="about-text">如有问题或建议，请通过以下方式联系：</text>
+    <text class="about-text">邮箱：support@couple-love-app.com</text>
+  </view>
+</view>
