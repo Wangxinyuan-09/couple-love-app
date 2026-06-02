@@ -4,7 +4,8 @@ const app = getApp()
 Page({
   data: {
     anniversaryRemind: true,
-    newOrderPush: true
+    newOrderPush: true,
+    chatPush: true
   },
 
   onLoad() {
@@ -19,8 +20,9 @@ Page({
       success: (res) => {
         if (res.data.length > 0) {
           this.setData({
-            anniversaryRemind: res.data[0].anniversaryRemind,
-            newOrderPush: res.data[0].newOrderPush
+            anniversaryRemind: res.data[0].anniversaryRemind !== false,
+            newOrderPush: res.data[0].newOrderPush !== false,
+            chatPush: res.data[0].chatPush !== false
           })
         }
       }
@@ -37,6 +39,11 @@ Page({
     this.saveSettings()
   },
 
+  toggleChatPush(e) {
+    this.setData({ chatPush: e.detail.value })
+    this.saveSettings()
+  },
+
   saveSettings() {
     const db = wx.cloud.database()
     db.collection('message_settings').where({
@@ -47,16 +54,18 @@ Page({
           db.collection('message_settings').doc(res.data[0]._id).update({
             data: {
               anniversaryRemind: this.data.anniversaryRemind,
-              newOrderPush: this.data.newOrderPush
+              newOrderPush: this.data.newOrderPush,
+              chatPush: this.data.chatPush
             }
           })
         } else {
           db.collection('message_settings').add({
             data: {
               openid: app.globalData.openid,
-              coupleId: app.globalData.coupleInfo._id,
+              coupleId: app.globalData.coupleInfo?._id,
               anniversaryRemind: this.data.anniversaryRemind,
-              newOrderPush: this.data.newOrderPush
+              newOrderPush: this.data.newOrderPush,
+              chatPush: this.data.chatPush
             }
           })
         }

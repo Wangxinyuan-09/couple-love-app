@@ -27,6 +27,10 @@ page {
   color: var(--text-color);
   font-size: 28rpx;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* 卡片样式 + 蝴蝶结装饰 */
@@ -131,9 +135,12 @@ page {
 /* 页面容器 - Hello Kitty爪印背景 */
 .page-container {
   min-height: 100vh;
+  width: 100%;
   background: var(--bg-color);
   padding-bottom: env(safe-area-inset-bottom);
   position: relative;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 /* 空数据提示 - Hello Kitty猫脸 */

@@ -28,7 +28,7 @@
     </view>
     <text class="order-content">{{item.content}}</text>
     <view class="order-time">
-      <text>{{formatTime(item.createTime)}}</text>
+      <text>{{item.displayTime || ''}}</text>
     </view>
 
     <!-- 操作按钮 -->

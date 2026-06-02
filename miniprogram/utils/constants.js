@@ -1,5 +1,12 @@
 // constants.js - 全局常量配置
 
+// ========== 订阅消息模板ID ==========
+// 需要在微信公众平台 (mp.weixin.qq.com) 申请订阅消息模板
+// 模板关键词建议：thing1-消息内容、time2-发送时间、thing3-发送者
+const SUBSCRIBE_TEMPLATE_IDS = {
+  chatNotify: 'EAAH4rFIM9fW-TDlxNcuezs57BI8lSCg04P5CZ6Rbus'  // 聊天消息提醒
+}
+
 // 主题色
 const COLORS = {
   primary: '#FFD6E0',
@@ -109,6 +116,7 @@ const CHECKIN_TIPS = [
 ]
 
 module.exports = {
+  SUBSCRIBE_TEMPLATE_IDS,
   COLORS,
   ORDER_STATUS,
   ORDER_STATUS_TEXT,

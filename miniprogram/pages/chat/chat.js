@@ -1,6 +1,7 @@
 // pages/chat/chat.js
 const app = getApp()
 const util = require('../../utils/util.js')
+const { SUBSCRIBE_TEMPLATE_IDS } = require('../../utils/constants.js')
 
 Page({
   data: {
@@ -9,7 +10,8 @@ Page({
     myOpenid: '',
     userInfo: {},
     partnerInfo: {},
-    scrollToId: ''
+    scrollToId: '',
+    subscribed: false
   },
 
   _pollTimer: null,
@@ -21,7 +23,6 @@ Page({
       partnerInfo: app.globalData.partnerInfo || {}
     })
 
-    // 处理从其他页面传入的预设消息
     if (options && options.presetMsg) {
       this.setData({ inputText: decodeURIComponent(options.presetMsg) })
     }
@@ -29,8 +30,24 @@ Page({
     this.loadMessages()
   },
 
+  subscribeNotify() {
+    const tmplId = SUBSCRIBE_TEMPLATE_IDS.chatNotify
+    if (!tmplId || tmplId === 'YOUR_TEMPLATE_ID_HERE') {
+      wx.showModal({ title: '提示', content: '请先配置订阅消息模板ID', showCancel: false })
+      return
+    }
+    wx.requestSubscribeMessage({
+      tmplIds: [tmplId],
+      success: (res) => {
+        if (res[tmplId] === 'accept') {
+          this.setData({ subscribed: true })
+          wx.showToast({ title: '已开启提醒', icon: 'success' })
+        }
+      }
+    })
+  },
+
   onShow() {
-    // 每次页面显示时刷新消息和伴侣信息（头像链接已由app全局转换为临时URL）
     this.loadMessages()
     app.refreshCoupleData().then(() => {
       this.setData({
@@ -68,22 +85,35 @@ Page({
     return null
   },
 
-  formatTime(dateStr) {
-    return util.formatTime(dateStr)
+  // 格式化时间（WXML 直接调用）
+  formatTime(date) {
+    return util.formatDateTime(date)
   },
 
   loadMessages() {
+    const that = this
     wx.cloud.callFunction({
       name: 'chat',
       data: { action: 'list', limit: 50 },
-      success: (res) => {
-        if (res.result.code === 0) {
-          const newMsgs = res.result.data
-          const oldLen = this.data.messages.length
-          this.setData({ messages: newMsgs })
-          // 只在消息数量变化时滚动到底部
+      success: function(res) {
+        if (res.result && res.result.code === 0) {
+          var rawList = res.result.data || []
+          var newMsgs = []
+          for (var i = 0; i < rawList.length; i++) {
+            var msg = rawList[i]
+            var timeStr = ''
+            try {
+              timeStr = that.formatTime(msg.createTime)
+            } catch (e) {
+              timeStr = ''
+            }
+            msg.displayTime = timeStr
+            newMsgs.push(msg)
+          }
+          var oldLen = that.data.messages.length
+          that.setData({ messages: newMsgs })
           if (newMsgs.length !== oldLen) {
-            this.scrollToBottom()
+            that.scrollToBottom()
           }
         }
       }
@@ -102,10 +132,14 @@ Page({
       name: 'chat',
       data: { action: 'send', content },
       success: (res) => {
-        if (res.result.code === 0) {
+        if (res.result && res.result.code === 0) {
           this.setData({ inputText: '' })
           this.loadMessages()
         }
+      },
+      fail: (err) => {
+        console.error('发送失败', err)
+        wx.showToast({ title: '发送失败', icon: 'error' })
       }
     })
   },

@@ -12,5 +12,13 @@
       <text class="setting-name">新点单订单推送</text>
       <switch checked="{{newOrderPush}}" bindchange="toggleNewOrder" color="#FFD6E0" />
     </view>
+
+    <view class="setting-item">
+      <view class="setting-text-wrap">
+        <text class="setting-name">聊天消息推送</text>
+        <text class="setting-desc">TA发悄悄话时通过微信通知你</text>
+      </view>
+      <switch checked="{{chatPush}}" bindchange="toggleChatPush" color="#FFD6E0" />
+    </view>
   </view>
 </view>

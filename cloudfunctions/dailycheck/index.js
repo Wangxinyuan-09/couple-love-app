@@ -56,7 +56,49 @@ async function checkIn(openid) {
     }
   })
 
+  // 打卡送随机贴纸
+  await awardRandomSticker(coupleId, openid)
+
+  // 爱心树成长值+2
+  await addTreeGrowth(coupleId, '✅ 今日打卡', 2)
+
   return { code: 0, data: {} }
+}
+
+// 随机贴纸类型
+const STICKER_TYPES = ['bow', 'cat', 'heart', 'star', 'moon', 'flower']
+
+async function awardRandomSticker(coupleId, openid) {
+  // 检查今天是否已经拿过贴纸
+  const today = getTodayStr()
+  const existRes = await db.collection('sticker_records').where({
+    coupleId, openid, date: today
+  }).get()
+
+  if (existRes.data.length > 0) return // 今天已拿过
+
+  const randomType = STICKER_TYPES[Math.floor(Math.random() * STICKER_TYPES.length)]
+  await db.collection('sticker_records').add({
+    data: {
+      coupleId,
+      openid,
+      stickerType: randomType,
+      date: today,
+      createTime: db.serverDate()
+    }
+  })
+}
+
+async function addTreeGrowth(coupleId, desc, points) {
+  await db.collection('tree_growth_log').add({
+    data: {
+      coupleId,
+      desc,
+      points,
+      icon: '✅',
+      createTime: db.serverDate()
+    }
+  })
 }
 
 async function todayStatus(openid) {

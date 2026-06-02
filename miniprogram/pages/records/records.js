@@ -23,7 +23,9 @@ Page({
       .orderBy('createTime', 'desc').limit(1).get({
         success: (res) => {
           if (res.data.length > 0) {
-            this.setData({ lastCheckin: res.data[0].checkDate + ' 已打卡' })
+            const item = res.data[0]
+            const timeStr = util.formatSmartTime(item.createTime)
+            this.setData({ lastCheckin: item.checkDate + ' ' + timeStr + ' 已打卡' })
           }
         }
       })

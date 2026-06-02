@@ -51,7 +51,7 @@
     <text class="history-title">最近打卡记录</text>
     <view class="history-list">
       <view class="history-item" wx:for="{{recentChecks}}" wx:key="_id">
-        <text class="history-date">{{item.checkDate}}</text>
+        <text class="history-date">{{item.checkDate}} {{item.displayTime}}</text>
         <text class="history-who">{{item.openid === myOpenid ? '我' : 'TA'}}</text>
       </view>
     </view>

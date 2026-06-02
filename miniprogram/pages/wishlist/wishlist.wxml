@@ -14,7 +14,10 @@
   <view class="section-title" wx:if="{{pendingList.length > 0}}">待完成</view>
   <view class="wish-item card" wx:for="{{pendingList}}" wx:key="_id">
     <view class="wish-check" bindtap="completeItem" data-id="{{item._id}}" data-completed="true"></view>
-    <text class="wish-content">{{item.content}}</text>
+    <view class="wish-info">
+      <text class="wish-content">{{item.content}}</text>
+      <text class="wish-time">{{item.displayTime || ''}}</text>
+    </view>
     <view class="wish-actions">
       <text class="action-text" bindtap="editItem" data-id="{{item._id}}" data-index="{{index}}">编辑</text>
       <text class="action-text danger" bindtap="deleteItem" data-id="{{item._id}}">删除</text>
@@ -25,7 +28,10 @@
   <view class="section-title completed-title" wx:if="{{completedList.length > 0}}">已完成</view>
   <view class="wish-item card completed" wx:for="{{completedList}}" wx:key="_id">
     <view class="wish-check checked" bindtap="completeItem" data-id="{{item._id}}" data-completed="false">✓</view>
-    <text class="wish-content completed-text">{{item.content}}</text>
+    <view class="wish-info">
+      <text class="wish-content completed-text">{{item.content}}</text>
+      <text class="wish-time">{{item.displayCompletedTime || ''}}</text>
+    </view>
     <view class="wish-actions">
       <text class="action-text danger" bindtap="deleteItem" data-id="{{item._id}}">删除</text>
     </view>

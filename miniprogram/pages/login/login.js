@@ -99,6 +99,8 @@ Page({
         wx.hideLoading()
         if (res.result && res.result.code === 0) {
           this.setData({ inviteCode: res.result.data.inviteCode, bindStep: 'showCode' })
+          // 开始轮询检测对方是否已绑定
+          this.startBindStatusPolling()
         } else {
           wx.showToast({ title: res.result.msg || '生成失败', icon: 'none' })
         }
@@ -107,12 +109,37 @@ Page({
     })
   },
 
+  // 轮询检测绑定状态（生成邀请码后等待对方绑定）
+  startBindStatusPolling() {
+    this.stopBindStatusPolling()
+    this._bindPollTimer = setInterval(() => {
+      wx.cloud.callFunction({
+        name: 'couple',
+        data: { action: 'queryStatus' },
+        success: (res) => {
+          if (res.result && res.result.data && res.result.data.status === 'bound') {
+            this.stopBindStatusPolling()
+            wx.showToast({ title: '伴侣已绑定！', icon: 'success' })
+            this.reloadDataAndGoHome()
+          }
+        }
+      })
+    }, 5000) // 每5秒检测一次
+  },
+
+  stopBindStatusPolling() {
+    if (this._bindPollTimer) {
+      clearInterval(this._bindPollTimer)
+      this._bindPollTimer = null
+    }
+  },
+
   copyCode() {
     wx.setClipboardData({ data: this.data.inviteCode, success: () => { wx.showToast({ title: '已复制邀请码', icon: 'success' }) } })
   },
 
-  showInputCode() { this.setData({ bindStep: 'inputCode', inputCode: '' }) },
-  backToChoose() { this.setData({ bindStep: 'choose' }) },
+  showInputCode() { this.setData({ bindStep: 'inputCode', inputCode: '' }); this.stopBindStatusPolling() },
+  backToChoose() { this.setData({ bindStep: 'choose' }); this.stopBindStatusPolling() },
   onCodeInput(e) { this.setData({ inputCode: e.detail.value }) },
 
   bindCouple() {
@@ -139,7 +166,10 @@ Page({
 
   reloadDataAndGoHome() {
     const openid = app.globalData.openid
-    if (!openid) return
+    if (!openid) {
+      wx.showToast({ title: '登录异常，请返回重试', icon: 'none' })
+      return
+    }
 
     // 用云函数查绑定状态（管理员权限）
     wx.cloud.callFunction({
@@ -150,13 +180,53 @@ Page({
           app.globalData.coupleInfo = res.result.data.coupleInfo
           app.globalData.coupleId = res.result.data.coupleInfo._id
           app.saveToCache()
-          wx.switchTab({ url: '/pages/index/index' })
+          // 继续加载伴侣信息后再跳转，确保首页数据完整
+          this.loadPartnerAndGoHome()
+        } else {
+          wx.showToast({ title: '绑定状态异常，请重试', icon: 'none' })
         }
+      },
+      fail: () => {
+        wx.hideLoading()
+        wx.showToast({ title: '网络异常，请重试', icon: 'none' })
+      }
+    })
+  },
+
+  // 绑定成功后加载伴侣信息并跳转首页
+  loadPartnerAndGoHome() {
+    wx.cloud.callFunction({
+      name: 'couple',
+      data: { action: 'queryPartner' },
+      success: (res) => {
+        if (res.result && res.result.code === 0) {
+          if (res.result.data.myInfo) {
+            app.globalData.userInfo = res.result.data.myInfo
+          }
+          if (res.result.data.partnerInfo) {
+            app.globalData.partnerInfo = res.result.data.partnerInfo
+          }
+        }
+        app.saveToCache()
+        wx.switchTab({ url: '/pages/index/index' })
+      },
+      fail: () => {
+        // 即使查询伴侣信息失败，也跳转首页，首页会自行刷新
+        app.saveToCache()
+        wx.switchTab({ url: '/pages/index/index' })
       }
     })
   },
 
   goHome() { wx.switchTab({ url: '/pages/index/index' }) },
   goAgreement() { wx.navigateTo({ url: '/pages/agreement/agreement' }) },
-  goPrivacy() { wx.navigateTo({ url: '/pages/privacy/privacy' }) }
+  goPrivacy() { wx.navigateTo({ url: '/pages/privacy/privacy' }) },
+
+  onHide() {
+    this.stopBindStatusPolling()
+  },
+
+  onUnload() {
+    this.stopBindStatusPolling()
+  }
 })

@@ -58,6 +58,7 @@ async function listItems(openid) {
   if (!coupleId) return { code: -1, msg: '未绑定情侣' }
 
   const res = await db.collection('wish_lists').where({ coupleId }).orderBy('createTime', 'desc').get()
+  // 返回原始数据，时间格式化由客户端根据用户本地时区处理
   return { code: 0, data: res.data }
 }
 

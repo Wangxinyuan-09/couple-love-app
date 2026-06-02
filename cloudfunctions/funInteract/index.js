@@ -6,9 +6,10 @@ module.exports = async (event, context) => {
   const { OPENID } = cloud.getWXContext()
   const { action } = event
 
-  // 获取coupleId
+  // 获取 coupleId
   const coupleRes = await db.collection('couples').where({
-    $or: [{ user1: OPENID }, { user2: OPENID }]
+    $or: [{ user1_openid: OPENID }, { user2_openid: OPENID }],
+    status: 'bound'
   }).get()
 
   if (!coupleRes.data || coupleRes.data.length === 0) {
@@ -17,7 +18,8 @@ module.exports = async (event, context) => {
 
   const couple = coupleRes.data[0]
   const coupleId = couple._id
-  const partnerOpenid = OPENID === couple.user1 ? couple.user2 : couple.user1
+  const isUser1 = couple.user1_openid === OPENID
+  const partnerOpenid = isUser1 ? couple.user2_openid : couple.user1_openid
 
   try {
     switch (action) {
@@ -73,7 +75,6 @@ module.exports = async (event, context) => {
       }
 
       case 'getTreeStatus': {
-        // 聚合各类成长值
         const logs = await db.collection('tree_growth_log').where({ coupleId }).orderBy('createTime', 'desc').limit(50).get()
         let points = 0
         logs.data.forEach(l => { points += l.points || 0 })

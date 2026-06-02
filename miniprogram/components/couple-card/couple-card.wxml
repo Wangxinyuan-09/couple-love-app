@@ -11,7 +11,7 @@
     </view>
     <view class="couple-avatar-box">
       <image class="couple-avatar" src="{{partnerInfo.avatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
-      <text class="couple-name">{{partnerInfo.nickName || '伴侣'}}</text>
+      <text class="couple-name">{{partnerInfo.customNickName || partnerInfo.nickName || '伴侣'}}</text>
     </view>
   </view>
 </view>

@@ -64,80 +64,13 @@ async function queryPartner(openid) {
   const isUser1 = coupleData.isUser1
   const partnerOpenid = isUser1 ? coupleInfo.user2_openid : coupleInfo.user1_openid
 
-  // 从 couples 记录构建基本信息
-  let needUpdate = false
-  const updateFields = {}
-  const myNickName = isUser1 ? (coupleInfo.user1_nickName || '') : (coupleInfo.user2_nickName || '')
-  const myAvatarUrl = isUser1 ? (coupleInfo.user1_avatarUrl || '') : (coupleInfo.user2_avatarUrl || '')
-  const partnerNickName = isUser1 ? (coupleInfo.user2_nickName || '') : (coupleInfo.user1_nickName || '')
-  const partnerAvatarUrl = isUser1 ? (coupleInfo.user2_avatarUrl || '') : (coupleInfo.user1_avatarUrl || '')
+  const partnerUser = await findUserByOpenid(partnerOpenid)
+  const myUser = await findUserByOpenid(openid)
 
-  // 如果 couples 记录里缺头像昵称，从 users 表补充
-  if (!myNickName || !myAvatarUrl) {
-    const myUser = await findUserByOpenid(openid)
-    if (myUser) {
-      if (!myNickName && myUser.nickName) {
-        updateFields[isUser1 ? 'user1_nickName' : 'user2_nickName'] = myUser.nickName
-        needUpdate = true
-      }
-      if (!myAvatarUrl && myUser.avatarUrl) {
-        updateFields[isUser1 ? 'user1_avatarUrl' : 'user2_avatarUrl'] = myUser.avatarUrl
-        needUpdate = true
-      }
-    }
-  }
-  if (!partnerNickName || !partnerAvatarUrl) {
-    const partnerUser = await findUserByOpenid(partnerOpenid)
-    if (partnerUser) {
-      if (!partnerNickName && partnerUser.nickName) {
-        updateFields[isUser1 ? 'user2_nickName' : 'user1_nickName'] = partnerUser.nickName
-        needUpdate = true
-      }
-      if (!partnerAvatarUrl && partnerUser.avatarUrl) {
-        updateFields[isUser1 ? 'user2_avatarUrl' : 'user1_avatarUrl'] = partnerUser.avatarUrl
-        needUpdate = true
-      }
-    }
-  }
+  const myInfo = myUser ? { openid, nickName: myUser.nickName || '', avatarUrl: myUser.avatarUrl || '' } : { openid, nickName: '', avatarUrl: '' }
+  const partnerInfo = partnerUser ? { openid: partnerOpenid, nickName: partnerUser.nickName || '', avatarUrl: partnerUser.avatarUrl || '' } : { openid: partnerOpenid, nickName: '', avatarUrl: '' }
 
-  if (needUpdate) {
-    await db.collection('couples').doc(coupleInfo._id).update({ data: updateFields })
-  }
-
-  // 用云函数管理员权限把 cloud:// 头像转成临时公开链接
-  const tempUpdate = {}
-  const u1Avatar = updateFields.user1_avatarUrl || coupleInfo.user1_avatarUrl || ''
-  const u2Avatar = updateFields.user2_avatarUrl || coupleInfo.user2_avatarUrl || ''
-
-  if (!coupleInfo.user1_avatarTempUrl && u1Avatar.startsWith('cloud://')) {
-    try {
-      const r = await cloud.getTempFileURL({ fileList: [u1Avatar] })
-      if (r.fileList && r.fileList[0] && r.fileList[0].status === 0) {
-        tempUpdate.user1_avatarTempUrl = r.fileList[0].tempFileURL
-      }
-    } catch (e) {}
-  }
-  if (!coupleInfo.user2_avatarTempUrl && u2Avatar.startsWith('cloud://')) {
-    try {
-      const r = await cloud.getTempFileURL({ fileList: [u2Avatar] })
-      if (r.fileList && r.fileList[0] && r.fileList[0].status === 0) {
-        tempUpdate.user2_avatarTempUrl = r.fileList[0].tempFileURL
-      }
-    } catch (e) {}
-  }
-  if (Object.keys(tempUpdate).length > 0) {
-    await db.collection('couples').doc(coupleInfo._id).update({ data: tempUpdate })
-  }
-
-  // 合并所有来源，优先用临时公开链接
-  const finalMyNickName = updateFields[isUser1 ? 'user1_nickName' : 'user2_nickName'] || myNickName
-  const finalMyAvatarUrl = tempUpdate[isUser1 ? 'user1_avatarTempUrl' : 'user2_avatarTempUrl'] || coupleInfo[isUser1 ? 'user1_avatarTempUrl' : 'user2_avatarTempUrl'] || updateFields[isUser1 ? 'user1_avatarUrl' : 'user2_avatarUrl'] || myAvatarUrl
-  const finalPartnerNickName = updateFields[isUser1 ? 'user2_nickName' : 'user1_nickName'] || partnerNickName
-  const finalPartnerAvatarUrl = tempUpdate[isUser1 ? 'user2_avatarTempUrl' : 'user1_avatarTempUrl'] || coupleInfo[isUser1 ? 'user2_avatarTempUrl' : 'user1_avatarTempUrl'] || updateFields[isUser1 ? 'user2_avatarUrl' : 'user1_avatarUrl'] || partnerAvatarUrl
-
-  const myInfo = { openid, nickName: finalMyNickName, avatarUrl: finalMyAvatarUrl }
-  const partnerInfo = { openid: partnerOpenid, nickName: finalPartnerNickName, avatarUrl: finalPartnerAvatarUrl }
-
+  // 读取自定义的伴侣昵称
   const partnerNickNameKey = isUser1 ? 'user1_partnerNickName' : 'user2_partnerNickName'
   const customPartnerNickName = coupleInfo[partnerNickNameKey] || ''
   if (customPartnerNickName) {

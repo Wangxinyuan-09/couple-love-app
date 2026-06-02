@@ -1,6 +1,7 @@
 // pages/dailycheck/dailycheck.js
 const app = getApp()
 const { CHECKIN_TIPS } = require('../../utils/constants.js')
+const util = require('../../utils/util.js')
 
 Page({
   data: {
@@ -73,7 +74,11 @@ Page({
     db.collection('daily_checks').where({ coupleId })
       .orderBy('createTime', 'desc').limit(20).get({
         success: (res) => {
-          this.setData({ recentChecks: res.data })
+          const recentChecks = res.data.map(item => ({
+            ...item,
+            displayTime: util.formatDateTime(item.createTime)
+          }))
+          this.setData({ recentChecks })
         }
       })
   },

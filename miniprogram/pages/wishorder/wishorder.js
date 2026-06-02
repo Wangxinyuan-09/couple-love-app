@@ -47,7 +47,11 @@ Page({
       data: { action: 'list' },
       success: (res) => {
         if (res.result.code === 0) {
-          this.setData({ orders: res.result.data })
+          const orders = res.result.data.map(item => ({
+            ...item,
+            displayTime: util.formatDateTime(item.createTime)
+          }))
+          this.setData({ orders })
         }
       }
     })

@@ -46,7 +46,7 @@
           <text class="gift-r-name">{{giftsMap[item.giftType].name}}</text>
           <text class="gift-r-who">{{item.sentBy === myOpenid ? '我' : 'TA'}}送的</text>
         </view>
-        <text class="gift-r-time">{{item.date}}</text>
+        <text class="gift-r-time">{{item.displayTime || ''}}</text>
       </view>
     </hk-card>
   </view>
@@ -62,8 +62,8 @@
     <view class="moments-list">
       <view class="moment-item card" wx:for="{{moments}}" wx:key="_id">
         <view class="moment-header">
-          <text class="moment-who">{{item.sentBy === myOpenid ? '我' : 'TA'}}</text>
-          <text class="moment-time">{{item.date}}</text>
+          <text class="moment-who">{{item.openid === myOpenid ? '我' : 'TA'}}</text>
+          <text class="moment-time">{{item.displayTime || ''}}</text>
         </view>
         <text class="moment-text">{{item.content}}</text>
       </view>

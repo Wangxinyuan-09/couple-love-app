@@ -32,7 +32,15 @@ App({
   },
 
   whenReady() {
-    return this.readyPromise
+    // 初次同步完成后，根据 globalData 实时状态返回结果
+    // 修复：新用户绑定后 readyPromise 仍返回旧值 { bound: false } 的问题
+    if (this._readyResolved) {
+      return Promise.resolve({ bound: !!this.globalData.coupleId })
+    }
+    return this.readyPromise.then(status => {
+      this._readyResolved = true
+      return status
+    })
   },
 
   restoreFromCache() {

@@ -1,24 +1,32 @@
 <!-- pages/chat/chat.wxml -->
-<view class="page-container chat-page hk-pattern-bg">
-  <hk-corner />
+<view class="page-container chat-page">
+  <!-- 订阅提醒栏 -->
+  <view class="notify-bar" wx:if="{{!subscribed}}" bindtap="subscribeNotify">
+    <text class="notify-icon">🔔</text>
+    <text class="notify-text">开启消息提醒，TA发消息时微信通知你</text>
+    <text class="notify-arrow">›</text>
+  </view>
+
   <!-- 消息列表 -->
   <scroll-view class="chat-scroll" scroll-y scroll-into-view="{{scrollToId}}" enhanced scroll-with-animation>
-    <view id="msg-top"></view>
-    <view class="msg-item {{item.sentBy === myOpenid ? 'my-msg' : 'partner-msg'}}" wx:for="{{messages}}" wx:key="_id" id="msg-{{index}}">
-      <view class="msg-avatar-wrap" wx:if="{{item.sentBy !== myOpenid}}">
-        <image class="msg-avatar" src="{{partnerInfo.avatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
-      </view>
-      <view class="msg-body">
-        <view class="msg-bubble {{item.sentBy === myOpenid ? 'my-bubble' : 'partner-bubble'}}">
-          <text class="msg-text">{{item.content}}</text>
+    <view class="chat-scroll-inner">
+      <view id="msg-top"></view>
+      <view class="msg-item {{item.sentBy === myOpenid ? 'my-msg' : 'partner-msg'}}" wx:for="{{messages}}" wx:key="_id" id="msg-{{index}}">
+        <view class="msg-avatar-wrap" wx:if="{{item.sentBy !== myOpenid}}">
+          <image class="msg-avatar" src="{{partnerInfo.avatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
         </view>
-        <text class="msg-time">{{formatTime(item.createTime)}}</text>
+        <view class="msg-body">
+          <view class="msg-bubble {{item.sentBy === myOpenid ? 'my-bubble' : 'partner-bubble'}}">
+            <text class="msg-text">{{item.content}}</text>
+          </view>
+          <text class="msg-time">{{item.displayTime}}</text>
+        </view>
+        <view class="msg-avatar-wrap" wx:if="{{item.sentBy === myOpenid}}">
+          <image class="msg-avatar" src="{{userInfo.avatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
+        </view>
       </view>
-      <view class="msg-avatar-wrap" wx:if="{{item.sentBy === myOpenid}}">
-        <image class="msg-avatar" src="{{userInfo.avatarUrl || '/images/icons/default-avatar.png'}}" mode="aspectFill"></image>
-      </view>
+      <view id="msg-bottom"></view>
     </view>
-    <view id="msg-bottom"></view>
   </scroll-view>
 
   <!-- 输入区 -->

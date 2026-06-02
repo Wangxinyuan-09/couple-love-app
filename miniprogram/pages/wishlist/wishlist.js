@@ -1,4 +1,6 @@
 // pages/wishlist/wishlist.js
+const util = require('../../utils/util.js')
+
 Page({
   data: {
     list: [],
@@ -23,7 +25,12 @@ Page({
       data: { action: 'list' },
       success: (res) => {
         if (res.result.code === 0) {
-          const list = res.result.data
+          // 客户端本地时区格式化，确保和手机时间一致
+          const list = (res.result.data || []).map(item => ({
+            ...item,
+            displayTime: util.formatDateTime(item.createTime),
+            displayCompletedTime: item.completedTime ? util.formatDateTime(item.completedTime) : ''
+          }))
           this.setData({
             list,
             pendingList: list.filter(i => !i.isCompleted),

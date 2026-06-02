@@ -1,7 +1,7 @@
 // pages/fun-interact/fun-interact.js
 const { GIFT_CATALOG, STICKER_CATALOG, DOODLE_THEMES, TREE_LEVELS } = require('../../utils/constants.js')
 const { callFunction } = require('../../utils/cloud.js')
-const { getTodayStr } = require('../../utils/util.js')
+const { getTodayStr, formatDateTime, formatSmartTime } = require('../../utils/util.js')
 
 const app = getApp()
 
@@ -70,15 +70,10 @@ Page({
     const { type, name } = e.currentTarget.dataset
     wx.showLoading({ title: '发送中...' })
     try {
-      const res = await callFunction('funInteract', {
-        action: 'sendGift',
-        giftType: type
-      })
+      await callFunction('funInteract', { action: 'sendGift', giftType: type })
       wx.hideLoading()
-      if (res.code === 0) {
-        wx.showToast({ title: `送出了${name}～`, icon: 'none' })
-        this.loadGiftHistory()
-      }
+      wx.showToast({ title: `送出了${name}～`, icon: 'none' })
+      this.loadGiftHistory()
     } catch {
       wx.hideLoading()
       wx.showToast({ title: '发送失败', icon: 'error' })
@@ -87,10 +82,14 @@ Page({
 
   async loadGiftHistory() {
     try {
-      const res = await callFunction('funInteract', { action: 'getGiftHistory' })
-      if (res.code === 0) {
-        this.setData({ giftHistory: res.data.list || [] })
-      }
+      const data = await callFunction('funInteract', { action: 'getGiftHistory' })
+      // callFunction 已解包到 data 层，data = { list: [...] }
+      const list = (data && data.list) || []
+      const giftHistory = list.map(item => ({
+        ...item,
+        displayTime: formatSmartTime(item.createTime)
+      }))
+      this.setData({ giftHistory })
     } catch {}
   },
 
@@ -98,9 +97,10 @@ Page({
   async loadStickers() {
     const stickers = STICKER_CATALOG.map(s => ({ ...s, earned: false }))
     try {
-      const res = await callFunction('funInteract', { action: 'getStickers' })
-      if (res.code === 0 && res.data.earned) {
-        const earnedSet = new Set(res.data.earned)
+      const data = await callFunction('funInteract', { action: 'getStickers' })
+      // callFunction 已解包，data = { earned: [...] }
+      if (data && data.earned) {
+        const earnedSet = new Set(data.earned)
         stickers.forEach(s => { s.earned = earnedSet.has(s.type) })
       }
     } catch {}
@@ -119,16 +119,14 @@ Page({
     }
     wx.showLoading({ title: '保存中...' })
     try {
-      const res = await callFunction('funInteract', {
+      await callFunction('funInteract', {
         action: 'addMoment',
         content: this.data.momentText.trim()
       })
       wx.hideLoading()
-      if (res.code === 0) {
-        this.setData({ momentText: '' })
-        wx.showToast({ title: '已记录甜蜜时刻～', icon: 'none' })
-        this.loadMoments()
-      }
+      this.setData({ momentText: '' })
+      wx.showToast({ title: '已记录甜蜜时刻～', icon: 'none' })
+      this.loadMoments()
     } catch {
       wx.hideLoading()
       wx.showToast({ title: '保存失败', icon: 'error' })
@@ -137,10 +135,13 @@ Page({
 
   async loadMoments() {
     try {
-      const res = await callFunction('funInteract', { action: 'getMoments' })
-      if (res.code === 0) {
-        this.setData({ moments: res.data.list || [] })
-      }
+      const data = await callFunction('funInteract', { action: 'getMoments' })
+      const list = (data && data.list) || []
+      const moments = list.map(item => ({
+        ...item,
+        displayTime: formatSmartTime(item.createTime)
+      }))
+      this.setData({ moments })
     } catch {}
   },
 
@@ -220,17 +221,15 @@ Page({
         cloudPath,
         filePath
       })
-      const res = await callFunction('funInteract', {
+      await callFunction('funInteract', {
         action: 'saveDoodle',
         fileID: uploadRes.fileID,
         theme: this.data.doodleTheme
       })
       wx.hideLoading()
-      if (res.code === 0) {
-        wx.showToast({ title: '涂鸦已保存～', icon: 'none' })
-        this.clearDoodle()
-        this.loadPartnerDoodles()
-      }
+      wx.showToast({ title: '涂鸦已保存～', icon: 'none' })
+      this.clearDoodle()
+      this.loadPartnerDoodles()
     } catch {
       wx.hideLoading()
       wx.showToast({ title: '保存失败', icon: 'error' })
@@ -246,19 +245,17 @@ Page({
 
   async loadPartnerDoodles() {
     try {
-      const res = await callFunction('funInteract', { action: 'getDoodles' })
-      if (res.code === 0) {
-        this.setData({ partnerDoodles: res.data.list || [] })
-      }
+      const data = await callFunction('funInteract', { action: 'getDoodles' })
+      this.setData({ partnerDoodles: (data && data.list) || [] })
     } catch {}
   },
 
   // ===== 爱心树 =====
   async loadTreeStatus() {
     try {
-      const res = await callFunction('funInteract', { action: 'getTreeStatus' })
-      if (res.code === 0) {
-        const { points, log } = res.data
+      const data = await callFunction('funInteract', { action: 'getTreeStatus' })
+      if (data) {
+        const { points, log } = data
         let level = 0
         let levelName = '种子'
         let nextLevel = TREE_LEVELS[1] ? TREE_LEVELS[1].minPoints : 10

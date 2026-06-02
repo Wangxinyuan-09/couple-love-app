@@ -1,6 +1,32 @@
 // util.js - 通用工具函数
 
 /**
+ * 解析日期值，兼容微信云开发 db.serverDate() 的序列化格式
+ * 支持：{ $date: timestamp_ms }、{ $date: "ISO字符串" }、ISO字符串、时间戳数字、Date对象
+ */
+function parseDate(value) {
+  if (!value) return null
+  // 微信云开发 serverDate 序列化格式: { $date: 1717286400000 } 或 { $date: "2026-06-01T14:30:00Z" }
+  if (typeof value === 'object' && !Array.isArray(value)) {
+    if (value.$date !== undefined) {
+      return new Date(value.$date)
+    }
+    // 可能还有其他嵌套格式，尝试直接转换
+    const d = new Date(value)
+    if (!isNaN(d.getTime())) return d
+    return null
+  }
+  // 时间戳数字
+  if (typeof value === 'number') {
+    return new Date(value)
+  }
+  // ISO字符串
+  const d = new Date(value)
+  if (isNaN(d.getTime())) return null
+  return d
+}
+
+/**
  * 生成6位随机邀请码
  */
 function generateInviteCode() {
@@ -11,8 +37,8 @@ function generateInviteCode() {
  * 格式化时间为 yyyy-MM-dd
  */
 function formatDate(date) {
-  if (!date) return ''
-  const d = new Date(date)
+  const d = parseDate(date)
+  if (!d) return ''
   const year = d.getFullYear()
   const month = String(d.getMonth() + 1).padStart(2, '0')
   const day = String(d.getDate()).padStart(2, '0')
@@ -23,8 +49,8 @@ function formatDate(date) {
  * 格式化时间为 yyyy-MM-dd HH:mm
  */
 function formatDateTime(date) {
-  if (!date) return ''
-  const d = new Date(date)
+  const d = parseDate(date)
+  if (!d) return ''
   const year = d.getFullYear()
   const month = String(d.getMonth() + 1).padStart(2, '0')
   const day = String(d.getDate()).padStart(2, '0')
@@ -37,11 +63,32 @@ function formatDateTime(date) {
  * 格式化时间为 HH:mm
  */
 function formatTime(date) {
-  if (!date) return ''
-  const d = new Date(date)
+  const d = parseDate(date)
+  if (!d) return ''
   const hour = String(d.getHours()).padStart(2, '0')
   const min = String(d.getMinutes()).padStart(2, '0')
   return `${hour}:${min}`
+}
+
+/**
+ * 智能格式化时间：今天显示 HH:mm，今年显示 MM-dd HH:mm，跨年显示 yyyy-MM-dd HH:mm
+ */
+function formatSmartTime(date) {
+  const d = parseDate(date)
+  if (!d) return ''
+  const now = new Date()
+  const hour = String(d.getHours()).padStart(2, '0')
+  const min = String(d.getMinutes()).padStart(2, '0')
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+
+  if (d.toDateString() === now.toDateString()) {
+    return `${hour}:${min}`
+  }
+  if (d.getFullYear() === now.getFullYear()) {
+    return `${month}-${day} ${hour}:${min}`
+  }
+  return `${d.getFullYear()}-${month}-${day} ${hour}:${min}`
 }
 
 /**
@@ -113,10 +160,12 @@ function showError(title) {
 }
 
 module.exports = {
+  parseDate,
   generateInviteCode,
   formatDate,
   formatDateTime,
   formatTime,
+  formatSmartTime,
   daysBetween,
   daysUntil,
   getTodayStr,
